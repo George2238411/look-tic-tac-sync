@@ -729,6 +729,11 @@ react/cjs/react-jsx-runtime.production.min.js:
     card.appendChild(el('h3', null, 'أول مرة: بياناتك فين؟'));
     card.appendChild(el('p', null, 'البرنامج لقى بيانات على الجهاز ده، وفي كمان ملف على الدرايف. اختار مرة واحدة، وبعد كده المزامنة تبقى لوحدها.'));
 
+    if (isSuspect(remote.data)) {
+      var warn = el('p', null, 'تنبيه: النسخة اللي على الدرايف ناقصة — مفيهاش ولا بند «هام» ولا «معلّق». بيانات الجهاز ده هي الأصل، فاختار «ارفع بيانات الجهاز ده».');
+      warn.style.cssText = 'background:#fdeceb;border:1px solid #e6bcb6;color:#8f2f1e;border-radius:8px;padding:8px;font-weight:700';
+      card.appendChild(warn);
+    }
     var u1 = el('ul');
     u1.appendChild(el('li', null, 'على الجهاز ده: ' + lc.reminders + ' تذكير (هام ' + lc.important + ' · معلّق ' + lc.pending + ' · خلص ' + lc.done + ') و' + lc.week + ' بند في جدول الأسبوع'));
     u1.appendChild(el('li', null, 'على الدرايف: ' + rc.reminders + ' تذكير (هام ' + rc.important + ' · معلّق ' + rc.pending + ' · خلص ' + rc.done + ') و' + rc.week + ' بند في جدول الأسبوع'));
@@ -890,14 +895,16 @@ react/cjs/react-jsx-runtime.production.min.js:
       return findFile(folderId, FILE_NAME).then(function (f) {
         var payload = CORE().payload(doc, meta, (prevRev || 0) + 1, deviceName());
         var text = JSON.stringify(payload, null, 2);
-        var write = f ? updateFile(f.id, text) : createFile(folderId, FILE_NAME, text);
-        return write.then(function () {
-          /* نسخة احتياطية للمحتوى السابق */
-          return f ? readFile(f.id).catch(function () { return ''; }) : Promise.resolve('');
-        }).then(function (prevText) {
+        /* نقرا المحتوى القديم قبل ما نكتب فوقه، عشان النسخة الاحتياطية تبقى هي القديمة */
+        var chain = f
+          ? readFile(f.id).catch(function () { return ''; }).then(function (prevText) {
+              return updateFile(f.id, text).then(function () { return prevText; });
+            })
+          : createFile(folderId, FILE_NAME, text).then(function () { return ''; });
+        return chain.then(function (prevText) {
           if (!prevText) return;
           return findFile(folderId, BACKUP_NAME).then(function (bf) {
-            return bf ? updateFile(bf.id, prevText) : createFile(folderId, BACKUP_NAME, prevText);
+            return bf ? Promise.resolve() : createFile(folderId, BACKUP_NAME, prevText);
           }).catch(function () { /* النسخة الاحتياطية مش شرط */ });
         }).then(function () {
           writeJSON(BASE_KEY, { rev: payload.rev, data: doc, meta: meta });
@@ -947,7 +954,17 @@ react/cjs/react-jsx-runtime.production.min.js:
               return pushToDrive(local, meta, remote ? remote.rev : 0).then(function () { setStatus('ok', 'الملف كان فاضي — اتعمل من بيانات الجهاز'); return 'recreated'; });
             }
 
-            /* 3) أول مرة على الجهاز ده: اختيار صريح */
+            /* 3) النسخة اللي على الدرايف ناقصة وبيانات الجهاز أغنى: بيانات الجهاز هي الأصل */
+            if (!base && remoteThinner(remote.data, local)) {
+              writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: remote.data, meta: remote.meta });
+              return pushToDrive(local, meta, remote.rev).then(function (rev) {
+                var cc = CORE().counts(local);
+                setStatus('ok', 'استبدلت نسخة الدرايف الناقصة · ' + cc.reminders + ' تذكير (هام ' + cc.important + ' · معلّق ' + cc.pending + ') · ' + cc.week + ' بند جدول');
+                return 'replaced-thin';
+              });
+            }
+
+            /* 3ب) أول مرة على الجهاز ده: اختيار صريح */
             if (!base) {
               if (CORE().isEmpty(local)) {
                 writeLocal(remote.data, remote.meta);
@@ -983,7 +1000,7 @@ react/cjs/react-jsx-runtime.production.min.js:
             }
             writeJSON(BASE_KEY, { rev: remote.rev, data: m.doc, meta: m.meta });
             var c = CORE().counts(m.doc);
-            setStatus('ok', c.reminders + ' تذكير (هام ' + c.important + ' · معلّق ' + c.pending + ' · خلص ' + c.done + ') · ' + c.week + ' بند جدول · نسخة ' + remote.rev);
+            setStatus('ok', (isSuspect(m.doc) ? '⚠️ نسخة ناقصة · ' : '') + c.reminders + ' تذكير (هام ' + c.important + ' · معلّق ' + c.pending + ' · خلص ' + c.done + ') · ' + c.week + ' بند جدول · نسخة ' + remote.rev);
             return 'noop';
           });
         });
@@ -995,6 +1012,18 @@ react/cjs/react-jsx-runtime.production.min.js:
   }
 
   /* لو مفيش ملف على الدرايف: نأكد الرفع مرة واحدة */
+  /* نسخة مشكوك فيها: فيها تذكيرات بس مفيش ولا «هام» ولا «معلّق» */
+  function isSuspect(doc) {
+    var c = CORE().counts(doc);
+    return c.reminders > 0 && c.important === 0 && c.pending === 0;
+  }
+
+  /* الدرايف أنقص من الجهاز: بنود أقل، و«هام + معلّق» أقل */
+  function remoteThinner(remoteDoc, localDoc) {
+    var r = CORE().counts(remoteDoc), l = CORE().counts(localDoc);
+    return (l.reminders > r.reminders) && ((l.important + l.pending) > (r.important + r.pending));
+  }
+
   function firstRunUploadOnly(local, meta) {
     var c = CORE().counts(local);
     var wrap = el('div', 'lttd-panel');
