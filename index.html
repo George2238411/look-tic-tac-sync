@@ -684,7 +684,11 @@ react/cjs/react-jsx-runtime.production.min.js:
     barBtn = el('button', 'lttd-btn', 'اربط الدرايف');
     barBtn.type = 'button';
     barBtn.addEventListener('click', function () { onBarClick(); });
+    var imp = el('button', 'lttd-btn alt', 'استيراد نسخة');
+    imp.type = 'button';
+    imp.addEventListener('click', function () { importPanel(); });
     bar.appendChild(barText);
+    bar.appendChild(imp);
     bar.appendChild(barBtn);
     document.body.appendChild(bar);
   }
@@ -755,6 +759,125 @@ react/cjs/react-jsx-runtime.production.min.js:
       }).catch(function (e) { setStatus('error', String(e.message || e).slice(0, 90)); });
     });
     row.appendChild(bDown); row.appendChild(bUp);
+    card.appendChild(row);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+  }
+
+  /* ---------------- استيراد نسخة يبعتها جورج ---------------- */
+  function parseBackup(text) {
+    var t = String(text || '').trim();
+    if (!t) throw new Error('مفيش نص');
+    if (t.indexOf('{') > 0) t = t.slice(t.indexOf('{'));      /* نشيل سطر «look-tic-tac backup ...» */
+    var j = JSON.parse(t);
+    if (!j || (!Array.isArray(j.reminders) && !Array.isArray(j.week))) throw new Error('الشكل مش مفهوم');
+    return { reminders: j.reminders || [], week: j.week || [] };
+  }
+
+  function importPanel() {
+    var wrap = el('div', 'lttd-panel');
+    var card = el('div', 'lttd-card');
+    card.appendChild(el('h3', null, 'استيراد نسخة كاملة'));
+    card.appendChild(el('p', null, 'الصق نص النسخة الاحتياطية اللي طلع من البرنامج الأساسي. النسخة دي بتتضاف على الموجود — مش بتمسح حاجة، ومش بتنزل قايمة أنقص فوق قايمتك.'));
+
+    var ta = document.createElement('textarea');
+    ta.className = 'tz-input';
+    ta.rows = 5;
+    ta.style.cssText = 'width:100%;font:12px monospace;direction:ltr;text-align:left;border:1px solid #d9cfc7;border-radius:8px;padding:8px';
+    card.appendChild(ta);
+
+    var out = el('div');
+    out.style.cssText = 'font-size:13px;color:#4a4740;margin-top:8px;white-space:pre-wrap';
+    card.appendChild(out);
+
+    var row = el('div', 'row');
+    var check = el('button', 'lttd-btn alt', 'افحص النسخة');
+    check.type = 'button';
+    var replaceBtn = el('button', 'lttd-btn', 'استبدل بيانات الجهاز بالنسخة دي');
+    replaceBtn.type = 'button';
+    replaceBtn.disabled = true;
+    var apply = el('button', 'lttd-btn alt', 'أضف الناقص بس');
+    apply.type = 'button';
+    apply.disabled = true;
+    var cancel = el('button', 'lttd-btn alt', 'إغلاق');
+    cancel.type = 'button';
+    cancel.addEventListener('click', function () { wrap.remove(); });
+
+    var parsed = null;
+
+    function buildDoc(exp) {
+      var cur = readLocal();
+      var stamp = Date.now().toString(36);
+      var doc = { reminders: [], week: [], migrations: cur.migrations || [] };
+      exp.reminders.forEach(function (x, i) {
+        var title = String(x.title || '').trim();
+        if (!title) return;
+        doc.reminders.push({
+          id: 'exp-' + stamp + '-' + i,
+          title: title,
+          section: x.section || 'normal',
+          done: !!x.done,
+          time: x.time || '',
+          note: x.note || '',
+          repeat: 'none',
+          notifyBefore: x.before || 0
+        });
+      });
+      exp.week.forEach(function (x, i) {
+        if (!x.date || !String(x.title || '').trim()) return;
+        doc.week.push({
+          id: 'expw-' + stamp + '-' + i,
+          date: x.date,
+          title: String(x.title || '').trim(),
+          done: !!x.done,
+          time: x.time || '',
+          unconfirmed: false,
+          note: x.note || ''
+        });
+      });
+      return doc;
+    }
+
+    check.addEventListener('click', function () {
+      try {
+        parsed = parseBackup(ta.value);
+        var cur = readLocal();
+        var imp = parsed.reminders.filter(function (x) { return x.section === 'important'; }).length;
+        var pen = parsed.reminders.filter(function (x) { return x.section === 'pending'; }).length;
+        var done = parsed.reminders.filter(function (x) { return x.done; }).length;
+        var doneW = parsed.week.filter(function (x) { return x.done; }).length;
+        var haveT = {};
+        (cur.reminders || []).forEach(function (x) { haveT[String(x.title || '').trim()] = 1; });
+        var newOnes = parsed.reminders.filter(function (x) { return !haveT[String(x.title || '').trim()]; });
+        out.textContent = 'النسخة: ' + parsed.reminders.length + ' تذكير (هام ' + imp + ' · معلّق ' + pen + ' · خلص ' + done + ') و'
+          + parsed.week.length + ' بند جدول (خلص ' + doneW + ').\n'
+          + 'على الجهاز دلوقتي: ' + (cur.reminders || []).length + ' تذكير و' + (cur.week || []).length + ' بند جدول.\n'
+          + 'جديد في النسخة: ' + newOnes.length + ' تذكير.';
+        replaceBtn.disabled = parsed.reminders.length < (cur.reminders || []).length || parsed.reminders.length === 0;
+        apply.disabled = false;
+        if (replaceBtn.disabled) out.textContent += '\n(النسخة أنقص من اللي على الجهاز، فمش هينفع تستبدلها — ينفع تضيف الناقص بس.)';
+      } catch (e) {
+        parsed = null; apply.disabled = true; replaceBtn.disabled = true;
+        out.textContent = 'مش قادر أقرا النسخة: ' + (e.message || e);
+      }
+    });
+
+    replaceBtn.addEventListener('click', function () {
+      if (!parsed) return;
+      var cur = readLocal();
+      writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: cur, meta: readMeta() });
+      var doc = buildDoc(parsed);
+      writeLocal(doc, {});
+      wrap.remove();
+      setStatus('busy', 'بيستبدل ويرفع');
+      syncNow({ force: true }).then(function () {
+        var c = CORE().counts(readLocal());
+        setStatus('ok', c.reminders + ' تذكير (هام ' + c.important + ' · معلّق ' + c.pending + ' · خلص ' + c.done + ') · ' + c.week + ' بند جدول');
+        setTimeout(function () { location.reload(); }, 600);
+      }).catch(function (e) { setStatus('error', String(e.message || e).slice(0, 90)); });
+    });
+
+    row.appendChild(check); row.appendChild(replaceBtn); row.appendChild(apply); row.appendChild(cancel);
     card.appendChild(row);
     wrap.appendChild(card);
     document.body.appendChild(wrap);
