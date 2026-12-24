@@ -1,0 +1,2311 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>look tic tac</title>
+<meta name="description" content="تذكيراتك وجدول أسبوعك في مكان واحد">
+<meta name="theme-color" content="#1E5B45">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="look tic tac">
+<meta http-equiv="cache-control" content="no-cache">
+
+
+
+<style>
+:root{--tz-cream: #faf1e6;--tz-cream-2: #f5e9da;--tz-card: #ffffff;--tz-plum: #5b2a46;--tz-plum-deep: #48203a;--tz-ink: #33232c;--tz-ink-2: #6b5760;--tz-gold: #c08a1e;--tz-gold-soft: #fbf0d5;--tz-gold-ink: #6f5109;--tz-green: #2c6b4f;--tz-green-soft: #e9f1e7;--tz-line: #ecdfcf;--tz-danger: #9c2b2b;--tz-font: "Noto Kufi Arabic", "Cairo", "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif}html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.tz-app{box-sizing:border-box;font-family:var(--tz-font);background:var(--tz-cream);color:var(--tz-ink);max-width:430px;margin:0 auto;padding:14px 14px 22px;border-radius:26px;line-height:1.5;-webkit-font-smoothing:antialiased}.tz-app *{box-sizing:border-box}.tz-topline{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-bottom:6px}.tz-badge{background:var(--tz-plum);color:var(--tz-cream);font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}.tz-topline-note{font-size:12px;color:var(--tz-ink-2)}.tz-head{margin:0 0 12px}.tz-title{font-size:26px;font-weight:700;line-height:1.5;margin:0 0 8px;letter-spacing:-.01em;color:var(--tz-plum-deep)}.tz-sub{margin:0;font-size:13px;color:var(--tz-ink-2)}.tz-tabs{display:flex;gap:4px;background:var(--tz-cream-2);border-radius:16px;padding:4px;margin-bottom:14px}.tz-tab{flex:1;min-height:44px;border:1.5px solid #c9b29a;background:#fff;color:var(--tz-plum-deep);font-family:inherit;font-size:15px;font-weight:600;border-radius:13px;cursor:pointer}.tz-tab.is-on{background:var(--tz-plum);border-color:var(--tz-plum-deep);color:#fff;box-shadow:0 1px 3px #48203a38}.tz-addbar{width:100%;display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 12px;background:var(--tz-cream-2);border:1.5px dashed #d9c3a9;border-radius:16px;font-family:inherit;font-size:15px;color:var(--tz-ink-2);cursor:pointer;margin-bottom:16px}.tz-add-plus{width:34px;height:34px;flex:none;border-radius:50%;background:var(--tz-plum);color:#fff;font-size:20px;line-height:34px;text-align:center}.tz-add-text{text-align:start}.tz-group{margin-bottom:16px}.tz-group-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}.tz-group-label{font-size:15px;font-weight:700;color:var(--tz-plum-deep);display:inline-flex;align-items:center;gap:5px}.tz-star{color:#8a5a12;font-size:14px}.tz-count{min-width:22px;height:22px;border-radius:11px;background:var(--tz-plum);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}.tz-group-note{font-size:12px;color:var(--tz-ink-2)}.tz-list{display:flex;flex-direction:column;gap:9px}.tz-item{display:flex;flex-direction:column;gap:6px}.tz-row{display:flex;align-items:center;gap:8px;background:var(--tz-card);border:1px solid var(--tz-line);border-radius:16px;padding:8px 8px 8px 6px;box-shadow:0 1px 2px #5b2a460d}.tz-item.is-dragging .tz-row{border-color:var(--tz-plum);box-shadow:0 6px 14px #5b2a462e}.tz-row.is-done{background:#fdfaf6}.tz-handle{flex:none;width:30px;min-height:44px;border:0;background:transparent;color:#7d6858;font-size:17px;cursor:grab;touch-action:none;border-radius:10px}.tz-handle:active{cursor:grabbing}.tz-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}.tz-row-title{border:0;background:transparent;padding:0;font-family:inherit;font-size:16px;font-weight:600;color:var(--tz-ink);text-align:start;cursor:pointer;line-height:1.4}.tz-row-title.is-static{color:var(--tz-ink-2)}.tz-row.is-done .tz-row-title{text-decoration:line-through;color:#8b7a84}.tz-meta{display:flex;flex-wrap:wrap;gap:6px}.tz-pill{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--tz-cream-2);color:var(--tz-ink-2);white-space:nowrap}.tz-pill.is-gold{background:var(--tz-gold-soft);color:var(--tz-gold-ink)}.tz-pill.is-green{background:var(--tz-green-soft);color:var(--tz-green)}.tz-pill.is-quiet{background:#f6f1ec;color:var(--tz-ink-2)}.tz-row-actions{flex:none;display:flex;flex-direction:column;gap:6px}.tz-check{width:44px;height:44px;border-radius:50%;border:1px solid #d8e4d6;background:var(--tz-green-soft);color:var(--tz-green);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.tz-check.is-round{background:transparent;border:1.5px solid #dcc9b5;color:transparent}.tz-dayrow.is-done .tz-check.is-round{background:var(--tz-green);border-color:var(--tz-green);color:#fff}.tz-more{width:44px;height:44px;border-radius:50%;border:1px solid var(--tz-line);background:#fbf7f2;color:var(--tz-ink-2);font-size:16px;cursor:pointer}.tz-restore{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-plum);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.tz-menu{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--tz-line);border-radius:14px;padding:8px}.tz-menu-item{flex:1 1 44%;min-height:44px;border-radius:11px;border:1px solid var(--tz-line);background:#fdf9f4;color:var(--tz-ink);font-family:inherit;font-size:13px;cursor:pointer}.tz-donebar{width:100%;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border:1px solid var(--tz-line);border-radius:14px;background:#fdf8f2;font-family:inherit;font-size:14px;color:var(--tz-ink-2);cursor:pointer;margin-bottom:12px}.tz-donebar-count{min-width:22px;height:22px;border-radius:11px;background:#e3d5c6;color:#4a3b33;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}.tz-chevron{margin-inline-start:auto;color:var(--tz-ink-2)}.tz-notif{background:var(--tz-plum);color:#fff;border-radius:18px;padding:12px 14px 14px}.tz-notif-head{display:flex;align-items:center;gap:7px;font-size:12px;color:#e9d7e1;margin-bottom:6px}.tz-bell{color:#f2c55c;font-size:14px}.tz-notif-title{font-size:16px;font-weight:600;margin-bottom:12px}.tz-notif-actions{display:flex;gap:8px}.tz-btn{flex:1;min-height:46px;border-radius:13px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 12px}.tz-btn.is-primary{background:var(--tz-gold);border-color:var(--tz-gold);color:#2f1f05}.tz-notif .tz-btn.is-primary{background:var(--tz-gold);color:#2f1f05}.tz-btn.is-ghost{background:#ffffff1f;border-color:#fff6;color:#fff}.tz-btn.is-danger{background:#fff;border-color:#e3b6b6;color:var(--tz-danger)}.tz-btn:disabled{opacity:.55;cursor:default}.tz-panel-wrap{margin-bottom:12px}.tz-panel{display:flex;flex-direction:column;max-height:460px;background:#fff;border:1.5px solid var(--tz-plum);border-radius:18px;box-shadow:0 8px 20px #3a28301f;overflow:hidden;scroll-margin-top:10px}.tz-panel-head{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#fffaf3;border-bottom:1px solid var(--tz-line)}.tz-panel-title{font-size:15px;font-weight:700;color:var(--tz-plum-deep)}.tz-panel-kind{font-size:12px;color:var(--tz-ink-2);margin-inline-end:auto}.tz-panel-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 10px 6px;display:flex;flex-direction:column;gap:9px}.tz-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.tz-pair>*{min-width:0}.tz-solo{display:block}@media (max-width: 359px){.tz-pair{grid-template-columns:1fr}}.tz-block{display:flex;flex-direction:column;gap:7px;padding:8px 9px 9px;border:1px solid var(--tz-line);border-radius:14px;background:#fffdfa}.tz-block-title{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:700;color:var(--tz-plum)}.tz-block-title:before{content:"";width:3px;height:14px;border-radius:2px;background:var(--tz-gold)}.tz-panel-actions{flex:none;display:flex;gap:8px;padding:8px 10px 9px;background:#fffaf3;border-top:1px solid var(--tz-line)}.tz-x{width:44px;height:44px;border:0;border-radius:12px;background:#f6efe7;color:var(--tz-ink-2);font-size:15px;cursor:pointer}.tz-field{display:flex;flex-direction:column;gap:6px}.tz-field-label{font-size:13px;font-weight:600;color:var(--tz-ink-2)}.tz-input{min-height:46px;border:1px solid var(--tz-line);border-radius:12px;background:#fdfaf6;padding:0 12px;font-family:inherit;font-size:15px;color:var(--tz-ink);width:100%}.tz-input.is-date{max-width:190px}.tz-hint{font-size:12px;color:var(--tz-ink-2)}.tz-checkline{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--tz-ink)}.tz-checkline input{width:20px;height:20px;accent-color:var(--tz-plum)}.tz-chips{display:flex;flex-wrap:wrap;gap:6px}.tz-chip{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--tz-line);background:#fdfaf6;color:var(--tz-ink);font-family:inherit;font-size:13px;cursor:pointer}.tz-chip.is-on{background:var(--tz-plum);border-color:var(--tz-plum);color:#fff}.tz-chip:disabled{opacity:.45}.tz-modes{display:flex;gap:6px;margin-bottom:12px}.tz-mode{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-ink-2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.tz-mode.is-on{background:var(--tz-plum);border-color:var(--tz-plum);color:#fff}.tz-week{display:flex;gap:6px;margin-bottom:12px}.tz-day{flex:1;min-height:66px;border-radius:14px;border:1px solid var(--tz-line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;cursor:pointer;position:relative;font-family:inherit}.tz-day-name{font-size:11px;color:var(--tz-ink-2)}.tz-day-num{font-size:16px;font-weight:700;color:var(--tz-ink)}.tz-day.is-on{background:var(--tz-plum);border-color:var(--tz-plum)}.tz-day.is-on .tz-day-name,.tz-day.is-on .tz-day-num{color:#fff}.tz-dot{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--tz-gold)}.tz-pickday{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tz-pickday-label{font-size:13px;color:var(--tz-ink-2);white-space:nowrap}.tz-daycard{background:#fff;border:1px solid var(--tz-line);border-radius:18px;padding:12px 10px}.tz-daycard-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 4px 10px}.tz-daycard-title{font-size:16px;font-weight:700;color:var(--tz-plum-deep)}.tz-daycard-sub{font-size:12px;color:var(--tz-ink-2)}.tz-today{font-size:11px;font-weight:600;color:#fff;background:var(--tz-plum);border-radius:999px;padding:3px 9px}.tz-dayrow{display:flex;align-items:center;gap:8px;border:1px solid var(--tz-line);border-radius:14px;background:#fff;padding:8px 8px 8px 6px}.tz-dayrow.is-match{background:var(--tz-green-soft);border-color:#cfe0cc}.tz-dayrow.is-unsure{border-style:dashed;border-color:#dfc98f;background:#fffdf6}.tz-dayrow.is-done{background:#fdfaf6}.tz-timebox{flex:none;min-width:68px;min-height:44px;border-radius:11px;border:1px solid var(--tz-line);background:#f7f1e9;color:var(--tz-ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 6px}.tz-timebox.is-unsure{background:#f3ede2;color:var(--tz-ink-2)}.tz-dayrow .tz-row-main{align-items:flex-start}.tz-addrow{width:100%;min-height:48px;margin-top:10px;border:1.5px dashed #d9c3a9;border-radius:13px;background:#fdf8f2;color:var(--tz-ink-2);font-family:inherit;font-size:14px;cursor:pointer}.tz-note{font-size:12px;color:var(--tz-ink-2);margin:12px 2px 0;line-height:1.6}.tz-weeknav{display:flex;align-items:center;gap:8px;margin-bottom:12px}.tz-navbtn{width:44px;height:44px;flex:none;border-radius:13px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-plum);font-size:18px;cursor:pointer}.tz-weeknav-label{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.tz-weeknav-label>span:first-child{font-size:15px;font-weight:700;color:var(--tz-plum-deep)}.tz-weeknav-sub{font-size:11px;color:var(--tz-ink-2)}.tz-weekcard{background:#fff;border:1px solid var(--tz-line);border-radius:16px;padding:6px 8px 8px;margin-bottom:9px}.tz-weekcard.is-today{border-color:#d9b7c9;box-shadow:inset 0 0 0 1px #f0dbe6}.tz-weekcard-head{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;background:transparent;font-family:inherit;cursor:pointer;padding:2px 4px}.tz-weekcard-title{font-size:14px;color:var(--tz-ink-2)}.tz-weekcard-title b{font-size:15px;color:var(--tz-ink)}.tz-weekcard-count{margin-inline-start:auto;font-size:11px;color:var(--tz-ink-2);background:var(--tz-cream-2);border-radius:999px;padding:3px 9px}.tz-weekrows{display:flex;flex-direction:column;gap:4px}.tz-weekrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-top:1px solid #f4ebe0;background:transparent;font-family:inherit;cursor:pointer;padding:2px 4px;text-align:start}.tz-weekrow.is-match{background:var(--tz-green-soft);border-radius:10px}.tz-wtime{flex:none;min-width:62px;font-size:12px;font-weight:600;color:var(--tz-ink-2);background:#f7f1e9;border-radius:8px;padding:4px 6px;text-align:center}.tz-wtime.is-unsure{background:#f3ede2}.tz-wtitle{flex:1;font-size:14px;color:var(--tz-ink);font-weight:600}.tz-weekrow.is-done .tz-wtitle{text-decoration:line-through;color:#8b7a84}.tz-wbell{color:var(--tz-gold);font-size:12px}.tz-save{margin:16px 2px 0;font-size:12px;color:var(--tz-ink-2);text-align:center;min-height:18px}@media (max-width: 360px){.tz-app{padding:12px 10px 18px}.tz-title{font-size:24px}.tz-day-name{font-size:10px}.tz-wtime{min-width:56px}}@media (max-width: 600px){.tz-app{width:100%;max-width:none;margin:0;padding:12px max(8px,env(safe-area-inset-right,0px)) 18px max(8px,env(safe-area-inset-left,0px));border-radius:0}.tz-week{gap:4px}.tz-day{min-width:0;padding-inline:1px}}.tz-topline{justify-content:flex-start;flex-wrap:wrap;gap:5px;margin-bottom:3px}.tz-head{margin-bottom:8px}.tz-title{margin-bottom:2px}.tz-tabs{margin-bottom:9px;padding:2px}.tz-addbar{min-height:46px;padding-block:5px;margin-bottom:9px}.tz-group{margin-bottom:9px}.tz-group-head{margin-bottom:4px}.tz-list{gap:5px}.tz-outlined{border:1px solid currentColor;border-radius:7px;padding:1px 8px 2px;font-weight:700}.tz-outlined-important,.tz-outlined-important .tz-star{color:var(--tz-danger)}.tz-outlined-normal{color:var(--tz-green)}.tz-outlined-pending{color:#27588a}.tz-outlined-done{color:var(--tz-plum)}.tz-row{gap:4px;padding:3px 4px;border-radius:14px}.tz-row .tz-handle{width:44px;padding:0}.tz-row .tz-row-main{gap:2px}.tz-row .tz-row-title{max-width:100%;overflow-wrap:anywhere}.tz-row .tz-meta{gap:3px}.tz-row .tz-meta:empty{display:none}.tz-row .tz-pill{padding-block:1px;padding-inline:6px}.tz-row .tz-row-actions{flex-direction:row;gap:0}.tz-row .tz-check,.tz-row .tz-more{border:0;position:relative;z-index:0;padding:0;background:transparent}.tz-row .tz-check:before,.tz-row .tz-more:before{content:"";position:absolute;z-index:-1;inset:5px;border-radius:50%;border:1px solid #d8e4d6;background:var(--tz-green-soft)}.tz-row .tz-more:before{border-color:var(--tz-line);background:#fbf7f2}.tz-modes,.tz-week,.tz-pickday{margin-bottom:7px}.tz-day{min-height:52px;gap:0;padding-bottom:7px}.tz-dot{bottom:4px}.tz-daycard{padding:7px 5px}.tz-daycard-head{gap:4px 7px;padding-bottom:5px}.tz-dayrow{gap:5px;padding:3px 4px;border-radius:12px}.tz-dayrow .tz-row-main{gap:2px}.tz-dayrow .tz-row-title{max-width:100%;overflow-wrap:anywhere}.tz-dayrow .tz-meta{gap:3px}.tz-dayrow .tz-pill{white-space:normal;padding-block:1px}.tz-dayrow .tz-timebox{min-width:62px}.tz-dayrow .tz-restore{padding-inline:6px}.tz-dayrow.is-done .tz-row-title{text-decoration:line-through;color:#725f69}.tz-day-completed{margin-top:6px}.tz-day-completed-title{display:flex;align-items:center;gap:5px;margin:0 2px 4px;font-size:14px}.tz-addrow{margin-top:6px;min-height:44px}.tz-app-back{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;margin-block:-9px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--tz-plum-deep);font:700 22px/1 system-ui,sans-serif;cursor:pointer;position:relative;z-index:0}.tz-app-back:before{content:"";position:absolute;inset:7px;z-index:-1;border:1px solid var(--tz-gold);border-radius:8px;background:var(--tz-gold-soft)}.tz-exit-hint{margin:3px 0;color:var(--tz-ink-2);font-size:13px}.tz-mode-day{background:#fff;color:var(--tz-plum-deep);border-color:#b992a8}.tz-mode-day.is-on{background:var(--tz-plum);color:#fff;border-color:var(--tz-plum)}.tz-mode-all{background:var(--tz-gold-soft);color:var(--tz-gold-ink);border-color:#d9bc77}.tz-mode-all.is-on{background:var(--tz-gold);color:#2f1f05;border-color:#a66e12}.tz-weeknav{margin-bottom:6px}.tz-weekcard{padding:1px 6px 2px;margin-bottom:5px;border-radius:12px}.tz-weekrows{gap:1px}.tz-weekrow{padding-block:1px}.tz-wimportant{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tz-danger);margin-inline:5px}.tz-pill.tz-important-pill{color:var(--tz-danger);background:#f8e5e5}.tz-week-swipe{touch-action:pan-y pinch-zoom}.tz-week-swipe .tz-weeknav-label{user-select:none}.tz-weekcard-title{font-weight:700;color:var(--tz-ink)}.tz-mode-all{background:var(--tz-green-soft);color:var(--tz-green);border-color:#8da99a}.tz-mode-all.is-on{background:var(--tz-green);color:#fff;border-color:var(--tz-green)}.tz-outlined-done{color:#645e61;background:#f2efee}.tz-donebar .tz-count,.tz-day-completed-title .tz-donebar-count{background:#645e61;color:#fff}.tz-notif-actions{gap:5px}.tz-notif-actions .tz-btn{padding-inline:4px;min-width:0}.tz-appname{font-size:19px;font-weight:800;color:var(--tz-plum);letter-spacing:.2px;direction:ltr}.tz-modal{position:static;display:grid;place-items:center;padding:10px 0 14px;background:#3a28301f;border-radius:16px;margin:0 0 10px}.tz-modal-card{width:100%;max-width:320px;background:#fffaf3;border:1px solid #e3d6c6;border-radius:18px;padding:18px 16px 14px;box-shadow:0 14px 34px #3a283038;text-align:center}.tz-modal-title{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--tz-plum)}.tz-modal-sub{margin:0 0 14px;font-size:14px;color:#6b5f63}.tz-modal-actions{display:flex;gap:8px;justify-content:center;width:100%}.tz-modal-actions .tz-btn{flex:1;min-width:0}.tz-modal .tz-btn.is-ghost{background:#fff;border-color:#d9c8b6;color:var(--tz-plum)}.tz-dayframe{display:inline-flex;align-items:baseline;border:1px solid var(--tz-line);background:var(--tz-cream-2);border-radius:9px;padding:1px 9px 2px;line-height:1.5}.tz-weekcard.is-today .tz-dayframe{background:#f8eaf0;border-color:#e3c8d6}@media (max-width: 380px){.tz-topline-note{display:none}}:root{--ds-page: #f4efec}html,body{background:#f4efec;-webkit-text-size-adjust:100%}.ds-card{display:block;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.tz-weekrow{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;border:0;border-top:1px solid #f4ebe0;background:transparent;padding:1px 2px;cursor:default}
+.tz-wedit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;border:0;background:transparent;font-family:inherit;padding:0;text-align:start;cursor:pointer}
+.tz-wtick{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #dcc9b5;background:transparent;color:transparent;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tz-wtick.is-on{background:var(--tz-green);border-color:var(--tz-green);color:#fff}
+.tz-wtick:disabled{opacity:.5;cursor:default}
+.tz-weekcard-head{cursor:default}
+.tz-backuprow{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--tz-line);border-radius:13px;background:#fff;color:var(--tz-plum);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tz-backup-text{min-height:150px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;line-height:1.5;resize:vertical}
+.tz-topline{flex-wrap:nowrap}
+
+.tz-addmini{flex:none;margin-inline-start:auto;width:38px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #245a42;border-radius:8px;background:var(--tz-green);color:#fff;font-family:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 1px 2px #2c6b4f33}
+.tz-addmini:disabled{opacity:.5;cursor:default}
+.tz-backrow{width:100%;min-height:44px;margin-top:10px;border:1px solid var(--tz-line);border-radius:13px;background:#fff;color:var(--tz-plum);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tz-appname{flex:none;white-space:nowrap}
+
+</style>
+<style>html,body{margin:0;background:#f4efec}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* drive-core.js — منطق الدمج والتخزين لنسخة المزامنة مع الدرايف (منطق خالص، بدون شبكة).
+   الشكل المحفوظ على الدرايف:
+   { schema:2, rev:N, savedAt:"ISO", device:"...", data:{reminders:[],week:[],migrations:[]}, meta:{...} }
+*/
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DriveCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+
+  function normalize(doc) {
+    var d = clone(doc) || {};
+    if (!Array.isArray(d.reminders)) d.reminders = [];
+    if (!Array.isArray(d.week)) d.week = [];
+    if (!Array.isArray(d.migrations)) d.migrations = [];
+    d.migrations = d.migrations.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+    return d;
+  }
+
+  function canon(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+  }
+  function same(a, b) { return canon(a) === canon(b); }
+
+  function byId(list) {
+    var m = {};
+    (list || []).forEach(function (it) { if (it && it.id) m[it.id] = it; });
+    return m;
+  }
+
+  /* دمج قائمة بند-بند بثلاث نسخ: قاعدة (آخر مزامنة) + محلي + بعيد */
+  function mergeList(baseList, localList, remoteList, stats) {
+    var b = byId(baseList), l = byId(localList), r = byId(remoteList);
+    var ids = {}, out = [];
+    Object.keys(l).forEach(function (id) { ids[id] = 1; });
+    Object.keys(r).forEach(function (id) { ids[id] = 1; });
+    Object.keys(b).forEach(function (id) { ids[id] = 1; });
+
+    function push(it, from) { out.push(clone(it)); if (from === 'local') stats.keptLocal++; else if (from === 'remote') stats.fromRemote++; }
+
+    /* ترتيب محلي أولاً ثم البعيد، عشان ترتيب جورج يفضل زي ما هو */
+    var order = [];
+    (localList || []).forEach(function (it) { if (it && it.id && order.indexOf(it.id) < 0) order.push(it.id); });
+    (remoteList || []).forEach(function (it) { if (it && it.id && order.indexOf(it.id) < 0) order.push(it.id); });
+    (baseList || []).forEach(function (it) { if (it && it.id && order.indexOf(it.id) < 0) order.push(it.id); });
+
+    order.forEach(function (id) {
+      var bi = b[id], li = l[id], ri = r[id];
+      if (li && ri) {
+        if (same(li, ri)) return push(li, 'local');
+        if (bi && same(ri, bi)) return push(li, 'local');          /* البعيد ما اتغيرش: المحلي أحدث */
+        if (bi && same(li, bi)) return push(ri, 'remote');         /* المحلي ما اتغيرش: البعيد أحدث */
+        if (!bi) { stats.conflicts.push({ id: id, local: li, remote: ri }); return push(ri, 'remote'); }
+        stats.conflicts.push({ id: id, local: li, remote: ri });   /* تعارض حقيقي: البعيد يكسب والمحلي بيتحفظ */
+        return push(ri, 'remote');
+      }
+      if (li && !ri) {
+        if (!bi) return push(li, 'local');                          /* جديد محلي */
+        stats.deletedRemote++; return;                              /* كان موجود واتحذف من الدرايف */
+      }
+      if (ri && !li) {
+        if (!bi) return push(ri, 'remote');                         /* جديد من الدرايف */
+        stats.deletedLocal++; return;                               /* اتحذف محلي */
+      }
+      /* مش موجود في الاتنين: اتحذف */
+    });
+    return out;
+  }
+
+  function mergeMeta(baseMeta, localMeta, remoteMeta) {
+    var out = {}, b = baseMeta || {}, l = localMeta || {}, r = remoteMeta || {};
+    var ids = {};
+    Object.keys(l).forEach(function (k) { ids[k] = 1; });
+    Object.keys(r).forEach(function (k) { ids[k] = 1; });
+    Object.keys(ids).forEach(function (id) {
+      var bl = b[id], ll = l[id], rr = r[id];
+      if (!ll) { if (rr) out[id] = clone(rr); return; }
+      if (!rr) { if (!bl) out[id] = clone(ll); return; }
+      var m = Object.assign({}, rr, ll);
+      if (!m.eventId) m.eventId = rr.eventId || ll.eventId;         /* معرّف حدث التقويم ما يضيعش */
+      out[id] = m;
+    });
+    return out;
+  }
+
+  function merge3(base, local, remote) {
+    var stats = { keptLocal: 0, fromRemote: 0, deletedLocal: 0, deletedRemote: 0, conflicts: [] };
+    var b = base ? normalize(base.data || base) : null;
+    var l = normalize(local && local.data ? local.data : local);
+    var r = normalize(remote && remote.data ? remote.data : remote);
+    var doc = {
+      reminders: mergeList(b && b.reminders, l.reminders, r.reminders, stats),
+      week: mergeList(b && b.week, l.week, r.week, stats),
+      migrations: (function () {
+        var s = {};
+        [].concat(b && b.migrations || [], l.migrations || [], r.migrations || []).forEach(function (t) { s[t] = 1; });
+        return Object.keys(s).sort();
+      })()
+    };
+    var meta = mergeMeta(base && base.meta, local && local.meta, remote && remote.meta);
+    return { doc: doc, meta: meta, stats: stats };
+  }
+
+  function payload(doc, meta, rev, device) {
+    return {
+      schema: 2,
+      rev: rev || 1,
+      savedAt: new Date().toISOString(),
+      device: device || '',
+      data: normalize(doc),
+      meta: meta || {}
+    };
+  }
+
+  function counts(doc) {
+    var d = normalize(doc);
+    var c = { reminders: d.reminders.length, week: d.week.length, important: 0, pending: 0, done: 0, withRepeat: 0 };
+    d.reminders.forEach(function (it) {
+      if (it.section === 'important') c.important++;
+      if (it.section === 'pending') c.pending++;
+      if (it.done) c.done++;
+      if (it.repeat && it.repeat !== 'none') c.withRepeat++;
+    });
+    d.week.forEach(function (it) { if (it.done) c.done++; });
+    return c;
+  }
+
+  function isEmpty(doc) { var d = normalize(doc); return d.reminders.length === 0 && d.week.length === 0; }
+
+  function parsePayload(text) {
+    var j = JSON.parse(text);
+    if (!j || !j.data) throw new Error('bad-payload');
+    return { schema: j.schema || 1, rev: Number(j.rev || 1), savedAt: j.savedAt || '', device: j.device || '', data: normalize(j.data), meta: j.meta || {} };
+  }
+
+  return {
+    clone: clone, normalize: normalize, same: same, merge3: merge3, mergeList: mergeList,
+    mergeMeta: mergeMeta, payload: payload, counts: counts, isEmpty: isEmpty, parsePayload: parsePayload, canon: canon
+  };
+});
+
+</script>
+<script>
+/* drive-sync.js — مزامنة look tic tac مع ملف ظاهر في الدرايف.
+   نسخة اختبار: بتقرا وتكتب نفس مفاتيح البرنامج (looktictac.v3 و looktictac.meta)
+   وبتضيف طبقة مزامنة فوقهم. مفيش أي تغيير في app.js نفسه.
+
+   التصميم:
+   - الملف: مجلد «look-tic-tac» جوه الدرايف، وجواه look-tic-tac.json (ونسخة احتياطية look-tic-tac.previous.json).
+   - الصلاحية: drive.file فقط (ملفات البرنامج نفسه) — مش صلاحية الدرايف الكاملة.
+   - أول مرة على أي جهاز: اختيار صريح (ارفع بيانات الجهاز / نزّل بيانات الدرايف) مع أعداد كل ناحية.
+   - بعد كده: دمج ثلاثي (قاعدة آخر مزامنة + محلي + بعيد) فمفيش حذف بالغلط.
+   - لو الملف مش موجود أو فاضي: المحلي هو المصدر ويتعمل ملف جديد.
+*/
+(function () {
+  'use strict';
+
+  var DC = window.DriveCore;
+  /* نسخة الاختبار بتشتغل على مفاتيح خاصة بيها، والنسخة الأساسية ما تتلمسش.
+     مفاتيح البرنامج الحالي بتتقرا مرة واحدة فقط كأساس للنقل. */
+  var KEY = 'looktictac.sync.v4';
+  var META_KEY = 'looktictac.sync.meta';
+  var LIVE_KEY = 'looktictac.v3';
+  var LIVE_META = 'looktictac.meta';
+  var BASE_KEY = 'lttDrive.base';
+  var TOK_KEY = 'lttDriveTok';
+  var DISPLACED_KEY = 'lttDrive.displaced';
+  var CONFLICT_KEY = 'lttDrive.conflicts';
+  var DEVICE_KEY = 'lttDrive.device';
+
+  var FOLDER_NAME = 'look-tic-tac';
+  var FILE_NAME = 'look-tic-tac.json';
+  var BACKUP_NAME = 'look-tic-tac.previous.json';
+  var SCOPE = 'https://www.googleapis.com/auth/drive.file';
+  var CLIENT_ID = '695132714470-hrnr161p3s3q9v32icvvqecoa83qnfk0.apps.googleusercontent.com';
+  var MOCK = /[?&]mockdrive=1/.test(location.search);
+
+  var busy = false, writing = false, pendingPush = null, appLoaded = false;
+  var DEBUG = /[?&]debug=1/.test(location.search);
+  function log() {
+    if (!DEBUG) return;
+    try {
+      var box = document.getElementById('lttdbg');
+      if (!box) { box = document.createElement('pre'); box.id = 'lttdbg'; box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999999;background:#000;color:#0f0;font:11px monospace;padding:6px;max-height:40vh;overflow:auto;direction:ltr;text-align:left'; document.documentElement.appendChild(box); }
+      box.textContent += Array.prototype.join.call(arguments, ' ') + '\n';
+    } catch (e) {}
+  }
+
+  /* ---------------- تخزين محلي ---------------- */
+  function readJSON(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function writeJSON(k, v) { writing = true; try { localStorage.setItem(k, JSON.stringify(v)); } finally { writing = false; } }
+  function readLocal() { return DC.normalize(readJSON(KEY) || {}); }
+  function readMeta() { return readJSON(META_KEY) || {}; }
+  function readBase() { return readJSON(BASE_KEY); }
+  function canReload() {
+    try {
+      if (sessionStorage.getItem('lttDrive.reloaded') === '1') return false;
+      sessionStorage.setItem('lttDrive.reloaded', '1');
+      return true;
+    } catch (e) { return false; }
+  }
+  function writeLocal(doc, meta) {
+    writeJSON(KEY, DC.normalize(doc));
+    writeJSON(META_KEY, meta || {});
+  }
+  function deviceName() {
+    var d = localStorage.getItem(DEVICE_KEY);
+    if (!d) { d = 'device-' + Math.random().toString(36).slice(2, 8); localStorage.setItem(DEVICE_KEY, d); }
+    return d;
+  }
+
+  /* ---------------- توكن جوجل ---------------- */
+  function loadTok() {
+    var j = readJSON(TOK_KEY);
+    if (j && j.t && Date.now() < Number(j.e) - 60000) return j;
+    return null;
+  }
+  function saveTok(t, exp) { writeJSON(TOK_KEY, { t: t, e: exp }); }
+  function hasToken() { return MOCK || !!loadTok(); }
+  function token() { return MOCK ? 'mock-token' : (loadTok() || {}).t; }
+
+  function ensureGis() {
+    return new Promise(function (res, rej) {
+      if (window.google && google.accounts && google.accounts.oauth2) return res();
+      var sc = document.createElement('script');
+      sc.src = 'https://accounts.google.com/gsi/client';
+      sc.async = true; sc.defer = true;
+      sc.onload = function () { res(); };
+      sc.onerror = function () { rej(new Error('gis')); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function signIn() {
+    if (MOCK) { saveTok('mock-token', Date.now() + 3600e3); return Promise.resolve('mock-token'); }
+    return ensureGis().then(function () {
+      return new Promise(function (res, rej) {
+        var client = google.accounts.oauth2.initTokenClient({
+          client_id: CLIENT_ID,
+          scope: SCOPE,
+          ux_mode: 'popup',
+          callback: function (r) {
+            if (r && r.access_token) {
+              saveTok(r.access_token, Date.now() + (Number(r.expires_in || 3600) * 1000));
+              res(r.access_token);
+            } else { rej(new Error('no-token')); }
+          }
+        });
+        client.requestAccessToken({ prompt: '' });
+      });
+    });
+  }
+
+  /* ---------------- الدرايف ---------------- */
+  function api(url, opts) {
+    opts = opts || {};
+    var headers = Object.assign({ Authorization: 'Bearer ' + token() }, opts.headers || {});
+    return fetch(url, Object.assign({}, opts, { headers: headers })).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('drive ' + r.status + ' ' + t.slice(0, 200)); });
+      return r;
+    });
+  }
+  function jget(url) { return api(url).then(function (r) { return r.json(); }); }
+
+  function ensureFolder() {
+    var q = encodeURIComponent("name='" + FOLDER_NAME + "' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    return jget('https://www.googleapis.com/drive/v3/files?q=' + q + '&spaces=drive&fields=files(id,name)').then(function (j) {
+      if (j.files && j.files.length) return j.files[0].id;
+      return api('https://www.googleapis.com/drive/v3/files?fields=id', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+      }).then(function (r) { return r.json(); }).then(function (f) { return f.id; });
+    });
+  }
+
+  function findFile(folderId, name) {
+    var q = encodeURIComponent("name='" + name + "' and '" + folderId + "' in parents and trashed=false");
+    return jget('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name,modifiedTime,size)').then(function (j) {
+      return (j.files && j.files[0]) || null;
+    });
+  }
+
+  function readFile(id) {
+    return api('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media').then(function (r) { return r.text(); });
+  }
+
+  function createFile(folderId, name, text) {
+    return api('https://www.googleapis.com/drive/v3/files?fields=id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, parents: [folderId], mimeType: 'application/json' })
+    }).then(function (r) { return r.json(); })
+      .then(function (f) { return updateFile(f.id, text); });
+  }
+
+  function updateFile(id, text) {
+    return api('https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media&fields=id,modifiedTime', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: text
+    }).then(function (r) { return r.json(); });
+  }
+
+  /* ---------------- واجهة الحالة ---------------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var bar = null, barText = null, barBtn = null;
+  function ui() {
+    if (bar) return;
+    var css = document.createElement('style');
+    css.textContent = [
+      '.lttd-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;display:flex;align-items:center;gap:10px;',
+      'background:#fffdf9;border:1px solid #d9cfc7;border-radius:12px;padding:9px 12px;box-shadow:0 6px 20px rgba(0,0,0,.08);',
+      'font:13px/1.4 "Noto Naskh Arabic",Tahoma,Arial,sans-serif;color:#20241f}',
+      '.lttd-bar .t{flex:1;min-width:0}',
+      '.lttd-bar .t small{display:block;color:#6f6a63;font-size:11.5px}',
+      '.lttd-btn{border:1px solid #1E5B45;background:#1E5B45;color:#fff;border-radius:8px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}',
+      '.lttd-btn.alt{background:#faf8f6;color:#20241f;border-color:#d9cfc7;font-weight:600}',
+      '.lttd-panel{position:fixed;inset:0;z-index:100000;background:rgba(24,28,24,.45);display:flex;align-items:flex-end;justify-content:center;padding:14px}',
+      '.lttd-card{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:16px 16px 14px;font:14px/1.55 "Noto Naskh Arabic",Tahoma,Arial,sans-serif;color:#20241f}',
+      '.lttd-card h3{margin:0 0 6px;font-size:16px}',
+      '.lttd-card p{margin:6px 0;color:#4a4740;font-size:13px}',
+      '.lttd-card ul{margin:6px 0 10px;padding-inline-start:18px;font-size:13px}',
+      '.lttd-card .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}'
+    ].join('');
+    document.head.appendChild(css);
+
+    bar = el('div', 'lttd-bar');
+    barText = el('div', 't');
+    barText.innerHTML = '<span>الدرايف</span><small>لسه ما اتربطش</small>';
+    barBtn = el('button', 'lttd-btn', 'اربط الدرايف');
+    barBtn.type = 'button';
+    barBtn.addEventListener('click', function () { onBarClick(); });
+    bar.appendChild(barText);
+    bar.appendChild(barBtn);
+    document.body.appendChild(bar);
+  }
+
+  function setStatus(kind, detail) {
+    if (!barText) return;
+    var title = {
+      signin: 'مش مربوط بحساب جوجل',
+      ok: 'متزامن',
+      dirty: 'في تغييرات لسه ما اترفعتش',
+      busy: 'بيشتغل…',
+      error: 'حصلت مشكلة',
+      firstrun: 'محتاج تختار مرة واحدة'
+    }[kind] || kind;
+    barText.innerHTML = '';
+    barText.appendChild(el('span', null, 'الدرايف: ' + title));
+    barText.appendChild(el('small', null, detail || ''));
+    barBtn.textContent = (kind === 'signin') ? 'اربط الدرايف'
+      : (kind === 'error' ? 'حاول تاني' : 'مزامنة الآن');
+    bar.dataset.kind = kind;
+  }
+
+  function onBarClick() {
+    var kind = bar.dataset.kind;
+    if (kind === 'signin') {
+      setStatus('busy', 'بيفتح تسجيل الدخول');
+      signIn().then(function () { return syncNow({ interactive: true }); })
+        .catch(function () { setStatus('signin', 'لو النافذة اتحجبت، افتح البرنامج في كروم'); });
+      return;
+    }
+    syncNow({ interactive: true }).catch(function (e) { setStatus('error', String(e.message || e).slice(0, 90)); });
+  }
+
+  function firstRunPanel(local, meta, remote) {
+    var lc = DC.counts(local), rc = DC.counts(remote.data);
+    var wrap = el('div', 'lttd-panel');
+    var card = el('div', 'lttd-card');
+    card.appendChild(el('h3', null, 'أول مرة: بياناتك فين؟'));
+    card.appendChild(el('p', null, 'البرنامج لقى بيانات على الجهاز ده، وفي كمان ملف على الدرايف. اختار مرة واحدة، وبعد كده المزامنة تبقى لوحدها.'));
+
+    var u1 = el('ul');
+    u1.appendChild(el('li', null, 'على الجهاز ده: ' + lc.reminders + ' تذكير (هام ' + lc.important + ' · معلّق ' + lc.pending + ' · خلص ' + lc.done + ') و' + lc.week + ' بند في جدول الأسبوع'));
+    u1.appendChild(el('li', null, 'على الدرايف: ' + rc.reminders + ' تذكير (هام ' + rc.important + ' · معلّق ' + rc.pending + ' · خلص ' + rc.done + ') و' + rc.week + ' بند في جدول الأسبوع'));
+    card.appendChild(u1);
+
+    var row = el('div', 'row');
+    var bDown = el('button', 'lttd-btn', 'نزّل بيانات الدرايف على الجهاز ده');
+    bDown.type = 'button';
+    bDown.addEventListener('click', function () {
+      writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: local, meta: meta });
+      writeLocal(remote.data, remote.meta);
+      writeJSON(BASE_KEY, { rev: remote.rev, data: remote.data, meta: remote.meta });
+      wrap.remove();
+      setStatus('ok', 'اتنزلت بيانات الدرايف · ' + rc.reminders + ' تذكير');
+      location.reload();
+    });
+    var bUp = el('button', 'lttd-btn alt', 'ارفع بيانات الجهاز ده');
+    bUp.type = 'button';
+    bUp.addEventListener('click', function () {
+      /* رفع آمن: دمج مع البعيد بدل استبداله، فمافيش حاجة تضيع */
+      var m = DC.merge3(null, { data: local, meta: meta }, remote);
+      writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: remote.data, meta: remote.meta });
+      writeLocal(m.doc, m.meta);
+      wrap.remove();
+      pushToDrive(m.doc, m.meta, remote.rev).then(function () {
+        setStatus('ok', 'اترفعت بيانات الجهاز ده واتدمجت');
+        setTimeout(function () { location.reload(); }, 400);
+      }).catch(function (e) { setStatus('error', String(e.message || e).slice(0, 90)); });
+    });
+    row.appendChild(bDown); row.appendChild(bUp);
+    card.appendChild(row);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+  }
+
+  /* ---------------- المزامنة ---------------- */
+  function pushToDrive(doc, meta, prevRev) {
+    if (DC.isEmpty(doc)) return Promise.reject(new Error('رفض رفع قايمة فاضية'));
+    return ensureFolder().then(function (folderId) {
+      return findFile(folderId, FILE_NAME).then(function (f) {
+        var payload = DC.payload(doc, meta, (prevRev || 0) + 1, deviceName());
+        var text = JSON.stringify(payload, null, 2);
+        var write = f ? updateFile(f.id, text) : createFile(folderId, FILE_NAME, text);
+        return write.then(function () {
+          /* نسخة احتياطية للمحتوى السابق */
+          return f ? readFile(f.id).catch(function () { return ''; }) : Promise.resolve('');
+        }).then(function (prevText) {
+          if (!prevText) return;
+          return findFile(folderId, BACKUP_NAME).then(function (bf) {
+            return bf ? updateFile(bf.id, prevText) : createFile(folderId, BACKUP_NAME, prevText);
+          }).catch(function () { /* النسخة الاحتياطية مش شرط */ });
+        }).then(function () {
+          writeJSON(BASE_KEY, { rev: payload.rev, data: doc, meta: meta });
+          return payload.rev;
+        });
+      });
+    });
+  }
+
+  function syncNow(opts) {
+    opts = opts || {};
+    if (busy) return Promise.resolve('busy');
+    busy = true;
+    setStatus('busy', 'بيقرا من الدرايف');
+    return Promise.resolve().then(function () {
+      if (!hasToken()) {
+        if (opts.interactive) return signIn().then(function () { return syncNow(opts); });
+        setStatus('signin', 'اضغط عشان تربط الدرايف');
+        return 'signin';
+      }
+      return ensureFolder().then(function (folderId) {
+        return findFile(folderId, FILE_NAME).then(function (f) {
+          var local = readLocal(), meta = readMeta(), base = readBase();
+          log('syncNow: file=', !!f, 'local=', (local.reminders || []).length, 'base=', !!base);
+
+          /* حماية: لو المحلي بقى فاضي وفيه قاعدة فيها بيانات، نرجّع المحلي من القاعدة */
+          if (DC.isEmpty(local) && base && !DC.isEmpty(base.data)) {
+            local = DC.normalize(base.data); meta = base.meta || {};
+            writeLocal(local, meta);
+            log('restored local from base');
+          }
+
+          /* 1) مفيش ملف على الدرايف */
+          if (!f) {
+            if (DC.isEmpty(local)) { setStatus('ok', 'مفيش بيانات لسه'); return 'empty'; }
+            if (!base && !opts.approved) { firstRunUploadOnly(local, meta); setStatus('firstrun', 'اختار من النافذة'); return 'firstrun'; }
+            return pushToDrive(local, meta, 0).then(function () { setStatus('ok', 'اتعمل ملف جديد على الدرايف'); return 'created'; });
+          }
+
+          return readFile(f.id).then(function (text) {
+            var remote = null;
+            try { remote = DC.parsePayload(text); } catch (e) { remote = null; }
+
+            /* 2) ملف فاضي أو تالف: منمسحش بياناته */
+            if (!remote || DC.isEmpty(remote.data)) {
+              if (DC.isEmpty(local)) { setStatus('ok', 'مفيش بيانات لسه'); return 'empty'; }
+              return pushToDrive(local, meta, remote ? remote.rev : 0).then(function () { setStatus('ok', 'الملف كان فاضي — اتعمل من بيانات الجهاز'); return 'recreated'; });
+            }
+
+            /* 3) أول مرة على الجهاز ده: اختيار صريح */
+            if (!base) {
+              if (DC.isEmpty(local)) {
+                writeLocal(remote.data, remote.meta);
+                writeJSON(BASE_KEY, { rev: remote.rev, data: remote.data, meta: remote.meta });
+                setStatus('ok', 'اتنزلت بيانات الدرايف');
+                if (appLoaded && canReload()) setTimeout(function () { location.reload(); }, 300);
+                return 'pulled';
+              }
+              firstRunPanel(local, meta, remote);
+              setStatus('firstrun', 'اختار من النافذة');
+              return 'firstrun';
+            }
+
+            /* 4) دمج ثلاثي */
+            var m = DC.merge3(base, { data: local, meta: meta }, remote);
+            if (m.stats.conflicts.length) {
+              var prev = readJSON(CONFLICT_KEY) || [];
+              writeJSON(CONFLICT_KEY, prev.concat([{ at: new Date().toISOString(), items: m.stats.conflicts }]).slice(-5));
+            }
+            var localChanged = !DC.same(m.doc, local) || !DC.same(m.meta, meta);
+            var remoteChanged = !DC.same(m.doc, remote.data) || !DC.same(m.meta, remote.meta);
+
+            if (localChanged) {
+              writeLocal(m.doc, m.meta);
+              if (appLoaded && canReload()) setTimeout(function () { location.reload(); }, 300);
+            }
+            if (remoteChanged) {
+              return pushToDrive(m.doc, m.meta, remote.rev).then(function (rev) { setStatus('ok', 'اتزامن · نسخة ' + rev); return 'pushed'; });
+            }
+            writeJSON(BASE_KEY, { rev: remote.rev, data: m.doc, meta: m.meta });
+            setStatus('ok', 'متزامن · نسخة ' + remote.rev + ' · ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }));
+            return 'noop';
+          });
+        });
+      });
+    }).catch(function (e) {
+      setStatus('error', String(e.message || e).slice(0, 90));
+      throw e;
+    }).then(function (r) { busy = false; return r; }, function (e) { busy = false; throw e; });
+  }
+
+  /* لو مفيش ملف على الدرايف: نأكد الرفع مرة واحدة */
+  function firstRunUploadOnly(local, meta) {
+    var c = DC.counts(local);
+    var wrap = el('div', 'lttd-panel');
+    var card = el('div', 'lttd-card');
+    card.appendChild(el('h3', null, 'أول مزامنة: نرفع بيانات الجهاز ده؟'));
+    card.appendChild(el('p', null, 'مفيش ملف لسه على الدرايف. هنرفع اللي على الجهاز ده كأساس، وبعد كده أي جهاز تفتحه هيلاقي نفس القائمة.'));
+    var u = el('ul');
+    u.appendChild(el('li', null, c.reminders + ' تذكير (هام ' + c.important + ' · معلّق ' + c.pending + ' · خلص ' + c.done + ')'));
+    u.appendChild(el('li', null, c.week + ' بند في جدول الأسبوع'));
+    u.appendChild(el('li', null, c.withRepeat + ' بند عليه تكرار'));
+    card.appendChild(u);
+    var row = el('div', 'row');
+    var b = el('button', 'lttd-btn', 'ارفع بيانات الجهاز ده');
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      wrap.remove();
+      setStatus('busy', 'بيرفع');
+      pushToDrive(local, meta, 0).then(function () { setStatus('ok', 'اترفعت بيانات الجهاز ده'); })
+        .catch(function (e) { setStatus('error', String(e.message || e).slice(0, 90)); });
+    });
+    var b2 = el('button', 'lttd-btn alt', 'بعدين');
+    b2.type = 'button';
+    b2.addEventListener('click', function () { wrap.remove(); setStatus('dirty', 'لسه ما اترفعش'); });
+    row.appendChild(b); row.appendChild(b2);
+    card.appendChild(row);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
+  }
+
+  /* ---------------- اعتراض تغييرات البرنامج ---------------- */
+  function hookStorage() {
+    var orig = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      orig.call(this, k, v);
+      if (writing) return;
+      if (k === KEY || k === META_KEY) schedulePush();
+    };
+  }
+
+  function schedulePush() {
+    if (!readBase()) return;           /* لسه ما اتقررش الأساس */
+    if (!hasToken()) { setStatus('signin', 'في تغييرات محفوظة على الجهاز، ولسه مش مربوط'); return; }
+    setStatus('dirty', 'هيرفع بعد لحظة');
+    if (pendingPush) clearTimeout(pendingPush);
+    pendingPush = setTimeout(function () {
+      pendingPush = null;
+      syncNow({}).catch(function () { /* الحالة اتعرضت */ });
+    }, 1200);
+  }
+
+  /* ---------------- تشغيل ---------------- */
+  function installMock() {
+    if (!MOCK) return;
+    var realFetch = window.fetch.bind(window);
+    window.fetch = function (url, opts) {
+      var u = String(url);
+      if (u.indexOf('https://www.googleapis.com/') === 0) {
+        return realFetch(location.origin + '/mockdrive/' + u.slice('https://www.googleapis.com/'.length), opts);
+      }
+      return realFetch(url, opts);
+    };
+    saveTok('mock-token', Date.now() + 3600e3);
+  }
+
+  function loadApp() {
+    var s = document.createElement('script');
+    s.src = './app.js';
+    s.defer = true;
+    s.onload = function () {
+      appLoaded = true;
+      log('app loaded; local reminders=', (readLocal().reminders||[]).length);
+      ui();
+      if (hasToken()) {
+        syncNow({}).catch(function () {});
+      } else {
+        setStatus('signin', 'اضغط «اربط الدرايف» مرة واحدة');
+      }
+    };
+    document.body.appendChild(s);
+  }
+
+  /* نقل أول مرة: نقرا بيانات البرنامج الحالي (قراءة بس) ونحطها في مفاتيح النسخة التجريبية */
+  function seedFromLive() {
+    try {
+      if (localStorage.getItem('lttDrive.migratedFromLive')) return;
+      var raw = localStorage.getItem(LIVE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || (!Array.isArray(d.reminders) || !d.reminders.length)) return;
+      var cur = readLocal();
+      /* بننقل بس لو النسخة التجريبية لسه مفيهاش تذكيرات (فاضية أو فيها بذور بس) */
+      log('seedFromLive: live reminders=', (d.reminders||[]).length, 'cur reminders=', (cur.reminders||[]).length);
+      if ((cur.reminders || []).length > 0) return;
+      writeJSON(KEY, d);
+      var m = localStorage.getItem(LIVE_META);
+      if (m) { try { writeJSON(META_KEY, JSON.parse(m)); } catch (e) {} }
+      writeJSON('lttDrive.migratedFromLive', {
+        at: new Date().toISOString(),
+        reminders: (d.reminders || []).length,
+        week: (d.week || []).length
+      });
+    } catch (e) { /* لو القراءة فشلت، البرنامج بيفتح ببياناته العادية */ }
+  }
+
+  function start() {
+    installMock();
+    try { seedFromLive(); } catch (e) {}
+    try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {}); } catch (e) {}
+    hookStorage();
+    var started = false;
+    function go() { if (started) return; started = true; loadApp(); }
+    if (hasToken() && readBase()) {
+      var t = setTimeout(go, 3500);
+      syncNow({}).then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
+    } else {
+      go();
+    }
+  }
+
+  /* النقل من بيانات البرنامج الحالي لازم يحصل قبل أي حاجة تانية (قبل بذور الصفحة نفسها) */
+  try { seedFromLive(); } catch (e) {}
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  /* خطاف للتجربة فقط: ينزّل نسخة الدرايف كما هي (نفس اللي بيحصل من نافذة الاختيار) */
+  function forcePull() {
+    return ensureFolder()
+      .then(function (fid) { return findFile(fid, FILE_NAME); })
+      .then(function (f) { if (!f) throw new Error('مفيش ملف'); return readFile(f.id); })
+      .then(function (text) {
+        var r = DC.parsePayload(text);
+        writeLocal(r.data, r.meta);
+        writeJSON(BASE_KEY, { rev: r.rev, data: r.data, meta: r.meta });
+        location.reload();
+        return r.rev;
+      });
+  }
+
+  window.LttDrive = { syncNow: syncNow, signIn: signIn, readLocal: readLocal, readMeta: readMeta, forcePull: forcePull };
+})();
+
+</script>
+<script>
+/* look tic tac - Back button, version 3 (2026-12-14)
+
+   Back closes the top layer (add / edit / details / backup) and leaves the screen
+   under it exactly as it was. At home the first press is always swallowed, and two
+   presses in a row leave the app.
+
+   Version 3 never reads history.state to decide whether a spare entry is needed:
+   a restored history entry can carry an old guard state, and trusting it left the
+   app with nothing behind it, so the very first Back press closed the app. A spare
+   entry is now pushed on load and after every swallowed press, the app's own
+   programmatic history.back() can no longer eat that spare, and every tap or
+   visible page re-arms it. */
+(() => {
+  'use strict';
+
+  /* One-time seed (v14): two talks every other day until the end of the year.
+     Runs here, before the deferred app.js reads its store, and never again once
+     the flag is set. It only adds what is missing: nothing is deleted or edited. */
+  (function seedNewYear() {
+    try {
+      const SEED_KEY = 'looktictac.seedNewYear';
+      if (localStorage.getItem(SEED_KEY)) return;
+      const raw = localStorage.getItem('looktictac.sync.v4');
+      const d = raw ? (JSON.parse(raw) || {}) : {};
+      if (!Array.isArray(d.week)) d.week = [];
+      const days = ['2026-12-15', '2026-12-17', '2026-12-19', '2026-12-21',
+        '2026-12-23', '2026-12-25', '2026-12-27', '2026-12-29', '2026-12-31'];
+      const titles = ['السنة الجديدة', 'عقيدة التجسد'];
+      days.forEach((date) => {
+        titles.forEach((title, i) => {
+          const id = 'seed-ny-' + date + '-' + i;
+          const exists = d.week.some((x) => x && (x.id === id
+            || ((String(x.title || '').trim() === title) && x.date === date)));
+          if (exists) return;
+          d.week.push({ id, date, title, done: false, unconfirmed: false, note: '' });
+        });
+      });
+      localStorage.setItem('looktictac.sync.v4', JSON.stringify(d));
+      localStorage.setItem(SEED_KEY, '1');
+    } catch (e) { /* storage blocked: nothing to seed into */ }
+  })();
+
+  /* One-time seed (v15): «دعم الرحلة» every Thursday, in the reminders list and in
+     the week table. No time, no alert, not marked for Google Calendar. The app has
+     no date field on a reminder, so the day goes in its note line (the same way his
+     own reminders carry «الجمعة ١ يناير») and in looktictac.meta for the day field.
+     Same rule as above: add only what is missing, never touch an existing item. */
+  (function seedTripSupport() {
+    try {
+      const SEED_KEY = 'looktictac.seedTripSupport';
+      if (localStorage.getItem(SEED_KEY)) return;
+      const raw = localStorage.getItem('looktictac.sync.v4');
+      const d = raw ? (JSON.parse(raw) || {}) : {};
+      if (!Array.isArray(d.week)) d.week = [];
+      if (!Array.isArray(d.reminders)) d.reminders = [];
+      const metaRaw = localStorage.getItem('looktictac.sync.meta');
+      const meta = metaRaw ? (JSON.parse(metaRaw) || {}) : {};
+      const title = 'دعم الرحلة';
+      const days = [
+        ['2026-12-17', 'الخميس ١٧ ديسمبر'],
+        ['2026-12-24', 'الخميس ٢٤ ديسمبر'],
+        ['2026-12-31', 'الخميس ٣١ ديسمبر'],
+        ['2027-01-07', 'الخميس ٧ يناير'],
+        ['2027-01-14', 'الخميس ١٤ يناير'],
+        ['2027-01-21', 'الخميس ٢١ يناير'],
+      ];
+      days.forEach((pair) => {
+        const date = pair[0];
+        const label = pair[1];
+        const hasWeek = d.week.some((x) => x && x.date === date
+          && String(x.title || '').trim() === title);
+        if (!hasWeek) {
+          d.week.push({ id: 'seed-trip-' + date + '-w', date, title, done: false, unconfirmed: false, note: '' });
+        }
+        const hasRem = d.reminders.some((x) => x && String(x.title || '').trim() === title
+          && String(x.note || '').trim() === label);
+        if (!hasRem) {
+          const rid = 'seed-trip-' + date + '-r';
+          d.reminders.push({ id: rid, title, done: false, section: 'normal', note: label });
+          meta[rid] = Object.assign({}, meta[rid] || {}, { date });
+        }
+      });
+      localStorage.setItem('looktictac.sync.v4', JSON.stringify(d));
+      localStorage.setItem('looktictac.sync.meta', JSON.stringify(meta));
+      localStorage.setItem(SEED_KEY, '1');
+    } catch (e) { /* storage blocked: nothing to seed into */ }
+  })();
+
+  /* One-time fix (v16): George's rule is one reminder line per item, not one per
+     day. The six «دعم الرحلة» reminders become a single reminder whose note says
+     the recurrence; the six week items stay exactly as they are. */
+  (function fixTripReminders() {
+    try {
+      const FIX_KEY = 'looktictac.fixTripReminders';
+      if (localStorage.getItem(FIX_KEY)) return;
+      const raw = localStorage.getItem('looktictac.sync.v4');
+      const d = raw ? (JSON.parse(raw) || {}) : {};
+      if (!Array.isArray(d.reminders)) d.reminders = [];
+      const isSeededTripReminder = (x) => x && /^seed-trip-.*-r$/.test(String(x.id || ''));
+      d.reminders = d.reminders.filter((x) => !isSeededTripReminder(x));
+      const title = 'دعم الرحلة';
+      const already = d.reminders.some((x) => x && String(x.title || '').trim() === title);
+      if (!already) {
+        d.reminders.push({ id: 'seed-trip-rem-once', title, done: false, section: 'normal', note: 'كل خميس لحد ٢١ يناير' });
+      }
+      const metaRaw = localStorage.getItem('looktictac.sync.meta');
+      if (metaRaw) {
+        const meta = JSON.parse(metaRaw) || {};
+        Object.keys(meta).forEach((k) => { if (/^seed-trip-.*-r$/.test(k)) delete meta[k]; });
+        localStorage.setItem('looktictac.sync.meta', JSON.stringify(meta));
+      }
+      localStorage.setItem('looktictac.sync.v4', JSON.stringify(d));
+      localStorage.setItem(FIX_KEY, '1');
+    } catch (e) { /* storage blocked: nothing to fix */ }
+  })();
+
+  /* One-time seed (v17): the Al Ahly v Al Ittihad Al Sakandary league match was
+     brought forward from 29 December to Monday 28 December 2026, 8:00 pm Cairo
+     (FilGoal, 14 Dec 2026). جدول الأسبوع only: no reminder line, nothing for
+     Google Calendar. If the old 29 December item is on the device it is moved
+     rather than duplicated, and a copy already on 28 December only gets its time.
+     Nothing else is touched. */
+  (function seedAhlyIttihad() {
+    try {
+      const SEED_KEY = 'looktictac.seedAhlyIttihad';
+      if (localStorage.getItem(SEED_KEY)) return;
+      const raw = localStorage.getItem('looktictac.sync.v4');
+      const d = raw ? (JSON.parse(raw) || {}) : {};
+      if (!Array.isArray(d.week)) d.week = [];
+      const DATE = '2026-12-28';
+      const TIME = '20:00';
+      const TITLE = 'الأهلي × الاتحاد السكندري';
+      const isMatch = (x) => x && String(x.title || '').indexOf('الاتحاد') !== -1;
+      const setMatch = (x) => { x.time = TIME; x.unconfirmed = false; x.match = true; };
+      const already = d.week.find((x) => isMatch(x) && x.date === DATE);
+      if (already) {
+        setMatch(already);
+      } else {
+        const old = d.week.find((x) => isMatch(x) && x.date === '2026-12-29');
+        if (old) {
+          old.date = DATE;
+          setMatch(old);
+        } else {
+          d.week.push({ id: 'seed-ahly-ittihad-20261228', date: DATE, title: TITLE,
+            time: TIME, unconfirmed: false, done: false, match: true, note: '' });
+        }
+      }
+      localStorage.setItem('looktictac.sync.v4', JSON.stringify(d));
+      localStorage.setItem(SEED_KEY, '1');
+    } catch (e) { /* storage blocked: nothing to seed into */ }
+  })();
+
+  const GUARD = { lttBackGuard: 1 };
+  const H0 = history.length;   /* entries in this tab before the app added any */
+  const LAYER = { lttLayer: 1 };
+  const ARM_MS = 3000;   /* window in which a second press leaves the app */
+  const EXIT_MS = 700;   /* time given to the app to close itself */
+
+  const HOME_OF = (hash) => !hash || hash === '#' || hash === '#/';
+  const HOME = () => HOME_OF(location.hash);
+
+  const realPush = history.pushState.bind(history);
+  const realReplace = history.replaceState.bind(history);
+  const realBack = history.back.bind(history);
+
+  const layers = () => document.querySelectorAll('.tz-panel-wrap').length;
+
+  let spare = 0;      /* guard entries we hold above the app's own entry */
+  let layerHeld = 0;  /* entries we hold for open panels */
+  let appHeld = 0;    /* entries the app pushed itself (week/day screens) */
+  let ownPops = 0;    /* pops we asked for ourselves */
+  let armed = false;  /* a first press just happened: the next one leaves */
+  let drained = false;/* the app is sitting on its first entry on purpose */
+  let exiting = false;
+  let armTimer = null;
+  let exitTimer = null;
+
+  let atHome = true;      /* the home screen with the tabs is showing */
+  let homeEl = null;
+  let depth = 0;          /* history entries above the first one */
+  let resetting = 0;      /* pops still to ignore: we are walking back to the first entry */
+  let navGuard = 0;      /* ms timestamp: the app is still settling after a screen change */
+
+  /* ---- everything the chrome, the home screen and the calendar share.
+     Declared here, before any call that uses it: a let/const further down is
+     in the temporal dead zone and throws on first use. ---- */
+  const WEEK_RE = /#?\/?week\/all\/(\d{4})-(\d{2})-(\d{2})/;
+  const pad2 = (n) => (n < 10 ? '0' + n : '' + n);
+  const isoOf = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const AR_DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+  const STORE_KEY = 'looktictac.sync.v4';
+  let weekBtn = null;
+  let calEl = null;
+  let calGrid = null;
+  let calTitle = null;
+  let calList = null;
+  let calDate = new Date();
+  let calPicked = isoOf(new Date());
+  let calHint = null;
+  let calPicker = null;
+  let calPYear = null;
+  let calPickYear = null;
+  let calAdd = false;      /* George ticked «أضف في تقويم جوجل كمان» */
+  let calBox = null;       /* our block inside the add panel */
+  let calLeads = [];       /* popup minutes before the event (multi) */
+  let calLeadsTouched = false;
+  let gToken = '';
+  let gTokenExp = 0;
+  let gisPromise = null;
+  let gisClient = null;
+  let gScope = '';
+  let gEmail = '';
+
+  function pushGuard() {
+    try { realPush(GUARD, ''); spare += 1; depth += 1; } catch (e) { /* history not writable */ }
+  }
+
+  /* One spare entry above the app, so a single press can never empty the stack. */
+  function ensureSpare() {
+    if (exiting || armed || drained) return;
+    if (spare < 1) pushGuard();
+  }
+
+  function pushLayer() {
+    try { realPush(LAYER, ''); layerHeld += 1; depth += 1; } catch (e) { /* the panel just stays open */ }
+  }
+
+  /* Drop one of our panel entries without treating it as a Back press. */
+  function dropLayerEntry() {
+    if (layerHeld <= 0) return;
+    layerHeld -= 1;
+    ownPops += 1;
+    try { realBack(); } catch (e) { ownPops -= 1; }
+  }
+
+  /* Close the panel the app has on top, the same way its own Back button does. */
+  function closeTopLayer() {
+    const before = layers();
+    try {
+      window.dispatchEvent(new KeyboardEvent('keydown', {
+        key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true,
+      }));
+    } catch (e) { /* fall through to the panel's own button */ }
+    if (layers() < before) return;
+    const panel = document.querySelector('.tz-panel-wrap');
+    if (!panel) return;
+    const cancel = Array.from(panel.querySelectorAll('.tz-panel-actions .tz-btn'))
+      .find((b) => (b.textContent || '').trim() === 'إلغاء');
+    const btn = panel.querySelector('.tz-x') || cancel || panel.querySelector('.tz-panel-head button');
+    if (btn) { try { btn.click(); } catch (e) { /* nothing else to close */ } }
+  }
+
+  /* One entry per open panel, one spare above everything, nothing extra. */
+  function syncLayers() {
+    const open = layers();
+    if (open > 0) { drained = false; armed = false; clearTimeout(armTimer); }
+    ensureSpare();  /* the spare always sits under the panel entries */
+    while (layerHeld < open) pushLayer();
+    while (layerHeld > open) dropLayerEntry();
+  }
+
+  /* The first press at home: swallow it and keep the app on its first history entry.
+     The next Back press is then a plain system Back with nothing behind it, which is
+     exactly what closes an installed app. A tap puts the spare entry back. */
+  function armExit() {
+    armed = true;
+    drained = true;
+    spare = 0;
+    /* Walk back to the app's first entry now, so the next press is the one that
+       leaves the app. Count from history itself: taps between screens add entries
+       the depth counter never sees, and a short walk is what made him press 4-5 times. */
+    /* In the installed app (or a tab opened straight on the app) the first entry is
+       the app itself, so walk all the way to it: the next press then really leaves.
+       Opened from another page, stop at the app's own first entry. */
+    const n = H0 <= 1 ? Math.max(0, history.length - 1) : Math.max(0, history.length - H0);
+    depth = 0;
+    if (n > 0) {
+      resetting = n;
+      try { history.go(-n); } catch (e) { resetting = 0; }
+      /* never let the counter outlive the step it was set for */
+      setTimeout(() => { resetting = 0; }, 400);
+    }
+    showToast('اضغط رجوع مرة تانية للخروج');
+    clearTimeout(armTimer);
+    armTimer = setTimeout(() => { armed = false; hideToast(); }, ARM_MS);
+  }
+
+  /* A short hint, only while the app waits for the second press. */
+  let toastEl = null;
+  let toastTimer = null;
+  function showToast(text) {
+    try {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'ltt-back-toast';
+        toastEl.setAttribute('role', 'status');
+        (document.body || document.documentElement).appendChild(toastEl);
+      }
+      toastEl.textContent = text;
+      toastEl.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1800);
+    } catch (e) { /* no hint: Back still behaves the same */ }
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    if (toastEl) toastEl.style.opacity = '0';
+  }
+
+  /* The second press in a row: leave the app for real. Close the window where the
+     host allows it, then walk out of our own history entries in one step and let
+     Back carry the page out, which is what closes an installed app. */
+  function leaveApp() {
+    armed = false;
+    clearTimeout(armTimer);
+    exiting = true;
+    spare = 0;
+    depth = 0;
+    layerHeld = 0;
+    appHeld = 0;
+    hideToast();
+    try { window.close(); } catch (e) { /* installed app: not allowed */ }
+    setTimeout(() => { try { history.go(-3); } catch (e) { /* clamped to the first entry */ } }, 0);
+    setTimeout(() => { try { realBack(); } catch (e) { /* nothing behind us */ } }, 140);
+    clearTimeout(exitTimer);
+    exitTimer = setTimeout(() => {
+      exiting = false;
+      drained = true;  /* stay on the first entry: the next press closes the app */
+    }, EXIT_MS);
+  }
+
+  /* A tap means the user is not double-pressing Back: go back to a safe state. */
+  function onInteract() {
+    armed = false;
+    clearTimeout(armTimer);
+    hideToast();
+    drained = false;
+    ensureSpare();
+  }
+
+  /* Keep the app's own history calls from eating our spare entry. */
+  history.pushState = function (state, title, url) {
+    if (state && state.tzGuard) { ensureSpare(); return; }
+    const out = realPush(state, title, url);
+    appHeld += 1;
+    depth += 1;
+    return out;
+  };
+
+  history.replaceState = function (state, title, url) {
+    return realReplace(state, title, url);
+  };
+
+  history.back = function () {
+    /* the app's own "leave" path: never let it consume the spare by itself */
+    if (spare > 0 && !exiting) return;
+    ownPops += 1;
+    realBack();
+  };
+
+  window.addEventListener('popstate', (event) => {
+    if (resetting > 0) { resetting -= 1; event.stopImmediatePropagation(); return; }
+    if (ownPops > 0) { ownPops -= 1; event.stopImmediatePropagation(); ensureSpare(); return; }
+    /* The app answers a route change with its own history pop. That is not the
+       user pressing Back, so it must never send us to the home screen. */
+    if (navGuard && Date.now() < navGuard) {
+      navGuard = 0;
+      if (depth > 0) depth -= 1;
+      if (spare > 0) spare -= 1;
+      event.stopImmediatePropagation();
+      ensureSpare();
+      return;
+    }
+
+    event.stopImmediatePropagation();
+    if (depth > 0) depth -= 1;
+    if (spare > 0) spare -= 1;
+
+    const wasArmed = armed;
+    armed = false;
+    clearTimeout(armTimer);
+    if (exiting) return;
+
+    /* Back is about layers, not about history: a panel closes, any inner screen
+       goes home, and only at home does a second press leave the app. */
+    if (layerHeld > 0 || layers() > 0) {
+      if (layerHeld > 0) layerHeld -= 1;
+      closeTopLayer();
+      syncLayers();
+      return;
+    }
+
+    if (!atHome) {
+      drained = false;
+      showHome();
+      ensureSpare();
+      return;
+    }
+
+    if (wasArmed) { leaveApp(); return; }
+    armExit();
+  }, true);
+
+  /* The exit dialog and its hint line must never be visible. */
+  const style = document.createElement('style');
+  style.textContent =
+    '.tz-modal,.tz-exit-hint{display:none!important}' +
+    'html.ltt-home-mode .tz-app-back{display:none!important}' +
+    '.ltt-back-toast{position:fixed;inset-inline:0;bottom:74px;margin:0 auto;width:max-content;' +
+    'max-width:88vw;background:rgba(30,91,69,.94);color:#f4efec;font-size:14px;line-height:1.6;' +
+    'padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:center;' +
+    'opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:9999}' +
+    '.ltt-ver{position:fixed;inset-inline-start:8px;bottom:5px;font-size:9px;line-height:1;' +
+    'color:rgba(30,91,69,.45);pointer-events:none;z-index:9998}' +
+    '.ltt-weeknow{position:fixed;inset-inline:0;bottom:16px;margin:0 auto;display:none;' +
+    'width:max-content;max-width:86vw;border:0;border-radius:999px;padding:10px 18px;' +
+    'background:#1E5B45;color:#f4efec;font:inherit;font-size:15px;font-weight:700;' +
+    'box-shadow:0 8px 20px rgba(0,0,0,.22);z-index:9997;cursor:pointer}' +
+    '.ltt-home{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;' +
+    'justify-content:center;gap:14px;background:#f4efec;z-index:9996;padding:24px}' +
+    '.ltt-home-title{font-size:30px;font-weight:800;color:#1E5B45;letter-spacing:.5px}' +
+    '.ltt-home-sub{font-size:14px;color:#7a6a5f;margin-bottom:10px}' +
+    '.ltt-home-btn{width:100%;max-width:340px;border:0;border-radius:22px;padding:22px 18px;' +
+    'font:inherit;font-size:20px;font-weight:800;color:#f4efec;cursor:pointer;' +
+    'box-shadow:0 10px 24px rgba(0,0,0,.18)}' +
+    '.ltt-home-btn-a{background:#1E5B45}' +
+    '.ltt-home-btn-b{background:#6b2f4a}' +
+    '.ltt-home-btn-c{background:#b07d2b}' +
+    '.ltt-cal{position:fixed;inset:0;display:none;flex-direction:column;gap:8px;background:#f4efec;' +
+    'z-index:9996;padding:14px 12px 10px;overflow-y:auto}' +
+    '.ltt-cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}' +
+    '.ltt-cal-title{font-size:19px;font-weight:800;color:#1E5B45}' +
+    '.ltt-cal-arrow{border:0;background:#fff;color:#1E5B45;width:38px;height:38px;border-radius:12px;' +
+    'font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.08)}' +
+    '.ltt-cal-gcal{align-self:flex-start;border:0;border-radius:999px;padding:7px 14px;background:#1E5B45;' +
+    'color:#f4efec;font:inherit;font-size:13px;font-weight:700;cursor:pointer}' +
+    '.ltt-cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}' +
+    '.ltt-cal-dow span{text-align:center;font-size:11px;color:#8a7a6e;font-weight:700}' +
+    '.ltt-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}' +
+    '.ltt-cal-day{position:relative;border:0;background:#fff;border-radius:10px;min-height:46px;' +
+    'padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;' +
+    'font:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}' +
+    '.ltt-cal-day.is-out{opacity:.35}' +
+    '.ltt-cal-day.is-today{outline:2px solid #1E5B45}' +
+    '.ltt-cal-day.is-picked{background:#f0e6d6}' +
+    '.ltt-cal-num{font-size:14px;font-weight:700;color:#3f3229}' +
+    '.ltt-cal-dot{position:absolute;bottom:4px;min-width:8px;height:8px;padding:0 3px;border-radius:999px;' +
+    'background:#b07d2b;color:#fff;font-size:9px;line-height:8px;font-weight:700}' +
+    '.ltt-cal-list{margin-top:10px;display:flex;flex-direction:column;gap:6px}' +
+    '.ltt-cal-daycap{font-size:13px;font-weight:800;color:#6b2f4a}' +
+    '.ltt-cal-row{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;' +
+    'padding:9px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}' +
+    '.ltt-cal-row.is-done{opacity:.55;text-decoration:line-through}' +
+    '.ltt-cal-rowtitle{font-size:14px;color:#3f3229}' +
+    '.ltt-cal-rowtime{font-size:12px;color:#8a7a6e;white-space:nowrap}' +
+    '.ltt-cal-empty{font-size:13px;color:#8a7a6e;line-height:1.6}' +
+    '.ltt-cal-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
+    '.ltt-cal-today{border:0;border-radius:999px;padding:7px 14px;background:#fff;color:#1E5B45;' +
+    'font:inherit;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}' +
+    '.ltt-cal-title{cursor:pointer}' +
+    '.ltt-cal-picker{display:none;flex-direction:column;gap:8px;background:#fff;border-radius:14px;' +
+    'padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.10)}' +
+    '.ltt-cal-picker.is-open{display:flex}' +
+    '.ltt-cal-pyear{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;color:#1E5B45}' +
+    '.ltt-cal-pmonths{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}' +
+    '.ltt-cal-pm{border:0;border-radius:10px;padding:8px 0;background:#f4efec;color:#3f3229;' +
+    'font:inherit;font-size:13px;font-weight:700;cursor:pointer}' +
+    '.ltt-cal-pm.is-on{background:#1E5B45;color:#f4efec}' +
+    '.ltt-cal-grid{touch-action:pan-y}' +
+    '.ltt-cal-rowerr{display:block;font-size:10px;color:#b03a2e;font-weight:700;margin-top:2px}' +
+    '.ltt-ghelp{position:fixed;inset-inline:10px;bottom:14px;z-index:10000;background:#fff;color:#3f3229;' +
+    'border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13px;line-height:1.6;' +
+    'display:none}' +
+    '.ltt-ghelp.is-open{display:block}' +
+    '.ltt-ghelp p{margin:0 0 8px}' +
+    '.ltt-ghelp .ltt-ghelp-x{position:absolute;inset-inline-end:8px;top:6px;border:0;background:transparent;' +
+    'font-size:16px;color:#8a7a6e;cursor:pointer}' +
+    '.ltt-ghelp-row{display:flex;gap:8px;flex-wrap:wrap}' +
+    '.ltt-ghelp-row button{border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;' +
+    'font-weight:800;cursor:pointer}' +
+    '.ltt-weekpast{display:block;margin:4px 0 8px;padding:5px 12px;border-radius:999px;background:#f0e6d6;' +
+    'color:#6b2f4a;font-size:12px;font-weight:800;width:max-content}' +
+    '.ltt-ghelp-go{background:#1E5B45;color:#f4efec}' +
+    '.ltt-ghelp-copy{background:#f0e6d6;color:#6b2f4a}' +
+    /* the add panel: everything on one screen, no scrolling */
+    '.tz-panel-wrap,.tz-panel-wrap .tz-panel{height:100dvh!important;max-height:100dvh!important}' +
+    '.tz-panel-wrap .tz-panel{display:flex!important;flex-direction:column!important;' +
+    'overflow:hidden!important;border-radius:0!important}' +
+    /* the sheet scrolls; the buttons stay put at the bottom */
+    '.tz-panel-wrap .tz-panel-body{flex:1 1 auto!important;min-height:0!important;' +
+    'overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important;' +
+    'overscroll-behavior:contain;padding:8px 10px 88px!important;gap:7px!important;display:flex!important;' +
+    'flex-direction:column!important}' +
+    '.tz-panel-wrap .tz-block{padding:6px 8px!important;gap:4px!important;margin:0!important;' +
+    'border-radius:12px!important}' +
+    '.tz-panel-wrap .tz-block-title{font-size:11.5px!important;margin:0!important;line-height:1.2!important}' +
+    '.tz-panel-wrap .tz-field{gap:2px!important}' +
+    '.tz-panel-wrap .tz-field-label{font-size:10.5px!important;line-height:1.2!important}' +
+    '.tz-panel-wrap .tz-input{padding:6px 9px!important;font-size:13px!important;height:32px!important;' +
+    'border-radius:10px!important}' +
+    '.tz-panel-wrap .tz-chips{gap:4px!important}' +
+    '.tz-panel-wrap .tz-chip{padding:3px 8px!important;font-size:11.5px!important;line-height:1.35!important;' +
+    'min-height:0!important;border-radius:999px!important}' +
+    '.tz-panel-wrap .tz-solo{gap:6px!important;display:flex!important}' +
+    '.tz-panel-wrap .tz-solo>*{flex:1 1 0!important;min-width:0!important}' +
+    '.tz-panel-wrap .tz-hint{font-size:10px!important;line-height:1.3!important;margin:0!important}' +
+    '.tz-panel-wrap .tz-panel-head{padding:6px 10px!important}' +
+    '.tz-panel-wrap .tz-panel-title{font-size:14px!important}' +
+    '.tz-panel-wrap .tz-panel-actions{position:fixed!important;bottom:0!important;inset-inline:0!important;' +
+    'background:#f4efec!important;box-shadow:0 -6px 14px rgba(0,0,0,.10)!important;z-index:9!important;' +
+    'padding:8px 10px!important;gap:8px!important}' +
+    '.tz-panel-wrap .tz-btn{padding:9px 12px!important;font-size:14px!important}';
+  (document.head || document.documentElement).appendChild(style);
+
+  function syncChrome() {
+    const home = HOME() && !document.querySelector('.tz-panel-wrap');
+    document.documentElement.classList.toggle('ltt-home-mode', home);  /* never 'ltt-home': that is the overlay's own class */
+  }
+
+  const root = document.getElementById('root');
+  if (root && window.MutationObserver) {
+    new MutationObserver(() => {
+      syncChrome(); syncLayers(); syncWeekBtn(); arrangeWeek();
+      ensureRemDate(); ensureCalBox();
+    })
+      .observe(root, { childList: true, subtree: true });
+  }
+
+  /* No touch or pointer listeners: the swipe between the two screens must stay
+     untouched. A click fires after the gesture is over, so re-arming here is safe. */
+  window.addEventListener('click', onInteract, { capture: true, passive: true });
+  window.addEventListener('keydown', onInteract, { capture: true, passive: true });
+  window.addEventListener('hashchange', () => { syncChrome(); syncLayers(); syncWeekBtn(); arrangeWeek(); });
+  window.addEventListener('pageshow', () => { drained = false; syncChrome(); syncLayers(); syncWeekBtn(); });
+  window.addEventListener('focus', () => { drained = false; ensureSpare(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { drained = false; ensureSpare(); }
+  });
+
+  /* The app pushes a guard entry of its own while it mounts, before this file runs.
+     Fold it into ours, so the app keeps exactly one spare entry and two presses in a
+     row still leave it. The spare is pushed again once that step has settled. */
+  let folded = false;
+  if (history.state && history.state.tzGuard === true) {
+    ownPops += 1;
+    try { realBack(); folded = true; } catch (e) { ownPops -= 1; }
+  }
+
+  syncChrome();
+  syncLayers();  /* pushes the spare entry unconditionally: never trust a restored history.state */
+  showHome();
+  if (folded) setTimeout(() => { ensureSpare(); syncChrome(); }, 200);
+
+  /* Ask the browser to look for a newer offline copy now, so an installed
+     window picks up a new version without a hard refresh. */
+  if ('serviceWorker' in navigator) {
+    try {
+      navigator.serviceWorker.getRegistration()
+        .then((reg) => { if (reg) reg.update().catch(() => {}); })
+        .catch(() => {});
+    } catch (e) { /* no service worker: nothing to refresh */ }
+  }
+
+  /* «العودة للأسبوع الحالي»: a way back to this week from any other week shown
+     in the week schedule. A small pill above the bottom edge, in the app's own
+     colours, and it disappears on the current week. */
+  /* the app's week runs Saturday to Friday */
+  function weekStartOf(d) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 1) % 7));
+    return x;
+  }
+  function showWeekBtn(on) {
+    if (!on) { if (weekBtn) weekBtn.style.display = 'none'; return; }
+    if (!weekBtn) {
+      weekBtn = document.createElement('button');
+      weekBtn.type = 'button';
+      weekBtn.className = 'ltt-weeknow';
+      weekBtn.textContent = 'العودة للأسبوع الحالي';
+      weekBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        /* the app pops its own history entry after a route change: without this the
+           pop reads as a Back press and throws him out to the home screen */
+        navGuard = Date.now() + 1200;
+        location.hash = '#/week/all/' + isoOf(new Date());
+        setTimeout(syncWeekBtn, 120);
+      });
+      (document.body || document.documentElement).appendChild(weekBtn);
+    }
+    weekBtn.style.display = 'block';
+  }
+  function syncWeekBtn() {
+    if (atHome) { showWeekBtn(false); return; }
+    const m = WEEK_RE.exec(location.hash || '');
+    if (!m) { showWeekBtn(false); return; }
+    const shown = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(shown.getTime())) { showWeekBtn(false); return; }
+    showWeekBtn(weekStartOf(shown).getTime() !== weekStartOf(new Date()).getTime());
+  }
+  syncWeekBtn();
+
+  /* ---- home screen: two big tabs, and Back is layer-based from here on ---- */
+
+  function buildHome() {
+    if (homeEl) return homeEl;
+    homeEl = document.createElement('div');
+    homeEl.className = 'ltt-home';
+    const title = document.createElement('div');
+    title.className = 'ltt-home-title';
+    title.textContent = 'look tic tac';
+    const sub = document.createElement('div');
+    sub.className = 'ltt-home-sub';
+    sub.textContent = 'اختار الشاشة اللي تحبها';
+    const b1 = document.createElement('button');
+    b1.type = 'button';
+    b1.className = 'ltt-home-btn ltt-home-btn-a';
+    b1.textContent = 'تذكراتي';
+    const b2 = document.createElement('button');
+    b2.type = 'button';
+    b2.className = 'ltt-home-btn ltt-home-btn-b';
+    b2.textContent = 'جدول الأسبوع';
+    const b3 = document.createElement('button');
+    b3.type = 'button';
+    b3.className = 'ltt-home-btn ltt-home-btn-c';
+    b3.textContent = 'التقويم';
+    b1.addEventListener('click', () => { enterScreen('reminders'); });
+    b2.addEventListener('click', () => { enterScreen('week'); });
+    b3.addEventListener('click', () => { enterScreen('calendar'); });
+    homeEl.appendChild(title);
+    homeEl.appendChild(sub);
+    homeEl.appendChild(b1);
+    homeEl.appendChild(b2);
+    homeEl.appendChild(b3);
+    (document.body || document.documentElement).appendChild(homeEl);
+    return homeEl;
+  }
+  function showHome() {
+    atHome = true;
+    hideCalendar();
+    const h = buildHome();
+    h.style.display = 'flex';
+  }
+  function hideHome() {
+    atHome = false;
+    if (homeEl) homeEl.style.display = 'none';
+  }
+  function enterScreen(which) {
+    hideHome();
+    if (which === 'calendar') { showCalendar(); setTimeout(syncWeekBtn, 80); return; }
+    /* only a route change makes the app pop its own entry; the calendar has no route */
+    navGuard = Date.now() + 800;
+    hideCalendar();
+    if (which === 'week') location.hash = '#/week/all/' + isoOf(new Date());
+    else location.hash = '#/';
+    setTimeout(syncWeekBtn, 80);
+  }
+
+  /* ---- «التقويم»: month view of the items George marked for Google Calendar ---- */
+
+  function readItems() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      const d = JSON.parse(raw);
+      const meta = readMeta();
+      const all = [].concat(Array.isArray(d.reminders) ? d.reminders : [], Array.isArray(d.week) ? d.week : []);
+      const out = [];
+      all.forEach((it) => {
+        if (!it) return;
+        const m = meta[it.id] || {};
+        const date = m.date || it.date;
+        const cal = m.cal === undefined ? it.cal === true : m.cal === true;
+        /* only the items he marked himself with «أضف في تقويم جوجل» */
+        if (!cal || typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        out.push(Object.assign({}, it, {
+          date: date,
+          cal: true,
+          time: it.time || m.time || '',
+          calLeads: m.leads || it.calLeads,
+          calLead: (m.leads && m.leads[0]) || it.calLead,
+        }));
+      });
+      return out;
+    } catch (e) { return []; }
+  }
+
+  function buildCalendar() {
+    if (calEl) return calEl;
+    calEl = document.createElement('div');
+    calEl.className = 'ltt-cal';
+
+    const head = document.createElement('div');
+    head.className = 'ltt-cal-head';
+    const prev = document.createElement('button');
+    prev.type = 'button'; prev.className = 'ltt-cal-arrow'; prev.textContent = '›';
+    prev.addEventListener('click', () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1); renderCalendar(); });
+    const next = document.createElement('button');
+    next.type = 'button'; next.className = 'ltt-cal-arrow'; next.textContent = '‹';
+    next.addEventListener('click', () => { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); renderCalendar(); });
+    calTitle = document.createElement('div');
+    calTitle.className = 'ltt-cal-title';
+    calTitle.setAttribute('role', 'button');
+    calTitle.addEventListener('click', () => {
+      if (!calPicker) return;
+      const open = calPicker.className.indexOf('is-open') >= 0;
+      calPickYear = calDate.getFullYear();
+      calPicker.className = 'ltt-cal-picker' + (open ? '' : ' is-open');
+      paintPicker();
+    });
+    head.appendChild(next);
+    head.appendChild(calTitle);
+    head.appendChild(prev);
+
+    /* month picker: the year steps, the months are chips */
+    calPicker = document.createElement('div');
+    calPicker.className = 'ltt-cal-picker';
+    const pyear = document.createElement('div');
+    pyear.className = 'ltt-cal-pyear';
+    const pyPrev = document.createElement('button');
+    pyPrev.type = 'button'; pyPrev.className = 'ltt-cal-arrow'; pyPrev.textContent = '›';
+    pyPrev.addEventListener('click', () => { calPickYear -= 1; paintPicker(); });
+    calPYear = document.createElement('span');
+    calPYear.className = 'ltt-cal-pylabel';
+    const pyNext = document.createElement('button');
+    pyNext.type = 'button'; pyNext.className = 'ltt-cal-arrow'; pyNext.textContent = '‹';
+    pyNext.addEventListener('click', () => { calPickYear += 1; paintPicker(); });
+    pyear.appendChild(pyPrev);
+    pyear.appendChild(calPYear);
+    pyear.appendChild(pyNext);
+    const pmonths = document.createElement('div');
+    pmonths.className = 'ltt-cal-pmonths';
+    AR_MONTHS.forEach((name, m) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ltt-cal-pm';
+      b.setAttribute('data-m', String(m));
+      b.textContent = name;
+      b.addEventListener('click', () => {
+        calDate = new Date(calPickYear, m, 1);
+        calPicker.className = 'ltt-cal-picker';
+        renderCalendar();
+      });
+      pmonths.appendChild(b);
+    });
+    calPicker.appendChild(pyear);
+    calPicker.appendChild(pmonths);
+
+    const tools = document.createElement('div');
+    tools.className = 'ltt-cal-tools';
+    const gcal = document.createElement('button');
+    gcal.type = 'button';
+    gcal.className = 'ltt-cal-gcal';
+    gcal.textContent = 'افتح تقويم جوجل';
+    gcal.addEventListener('click', () => { window.open('https://calendar.google.com/', '_blank'); });
+    const todayBtn = document.createElement('button');
+    todayBtn.type = 'button';
+    todayBtn.className = 'ltt-cal-today';
+    todayBtn.textContent = 'النهارده';
+    todayBtn.addEventListener('click', () => {
+      calDate = new Date();
+      calPicked = isoOf(new Date());
+      if (calPicker) calPicker.className = 'ltt-cal-picker';
+      renderCalendar();
+    });
+    tools.appendChild(gcal);
+    tools.appendChild(todayBtn);
+
+    const dow = document.createElement('div');
+    dow.className = 'ltt-cal-dow';
+    AR_DAYS.forEach((name) => {
+      const c = document.createElement('span');
+      c.textContent = name.slice(0, 3);
+      dow.appendChild(c);
+    });
+
+    calGrid = document.createElement('div');
+    calGrid.className = 'ltt-cal-grid';
+    let swX = null, swY = null;
+    calGrid.addEventListener('pointerdown', (e) => { swX = e.clientX; swY = e.clientY; });
+    calGrid.addEventListener('pointercancel', () => { swX = null; swY = null; });
+    calGrid.addEventListener('pointerup', (e) => {
+      if (swX === null) return;
+      const dx = e.clientX - swX, dy = e.clientY - swY;
+      swX = null; swY = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      calDate = new Date(calDate.getFullYear(), calDate.getMonth() + (dx < 0 ? 1 : -1), 1);
+      renderCalendar();
+    });
+
+    calList = document.createElement('div');
+    calList.className = 'ltt-cal-list';
+
+    calEl.appendChild(head);
+    calEl.appendChild(tools);
+    calEl.appendChild(calPicker);
+    calEl.appendChild(dow);
+    calEl.appendChild(calGrid);
+    calEl.appendChild(calList);
+    (document.body || document.documentElement).appendChild(calEl);
+    return calEl;
+  }
+
+  function paintPicker() {
+    if (!calPicker || !calPYear) return;
+    calPYear.textContent = String(calPickYear === null ? calDate.getFullYear() : calPickYear);
+    const y = calPickYear === null ? calDate.getFullYear() : calPickYear;
+    Array.prototype.forEach.call(calPicker.querySelectorAll('.ltt-cal-pm'), (b) => {
+      const m = Number(b.getAttribute('data-m'));
+      const on = y === calDate.getFullYear() && m === calDate.getMonth();
+      b.className = 'ltt-cal-pm' + (on ? ' is-on' : '');
+    });
+  }
+
+  function renderCalendar() {
+    if (!calEl) return;
+    if (calHint) { calHint.remove(); calHint = null; }
+    const items = readItems();
+    const byDate = {};
+    items.forEach((it) => { (byDate[it.date] = byDate[it.date] || []).push(it); });
+    calTitle.textContent = AR_MONTHS[calDate.getMonth()] + ' ' + calDate.getFullYear();
+    paintPicker();
+
+    const first = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
+    const start = new Date(first);
+    start.setDate(1 - ((first.getDay() + 1) % 7));
+    const todayIso = isoOf(new Date());
+
+    calGrid.textContent = '';
+    for (let i = 0; i < 42; i += 1) {
+      const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const iso = isoOf(day);
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'ltt-cal-day';
+      if (day.getMonth() !== calDate.getMonth()) cell.className += ' is-out';
+      if (iso === todayIso) cell.className += ' is-today';
+      if (iso === calPicked) cell.className += ' is-picked';
+      const num = document.createElement('span');
+      num.className = 'ltt-cal-num';
+      num.textContent = String(day.getDate());
+      cell.appendChild(num);
+      if (byDate[iso]) {
+        const dot = document.createElement('span');
+        dot.className = 'ltt-cal-dot';
+        dot.textContent = byDate[iso].length > 1 ? String(byDate[iso].length) : '';
+        cell.appendChild(dot);
+      }
+      cell.addEventListener('click', () => { calPicked = iso; renderCalendar(); });
+      calGrid.appendChild(cell);
+    }
+
+    if (!items.length) {
+      const hint = document.createElement('div');
+      hint.className = 'ltt-cal-empty';
+      hint.style.marginTop = '10px';
+      hint.textContent = 'لسه مفيش مواعيد ضفتها للتقويم. لما تعلّم «أضف في تقويم جوجل» في بند، هيظهر هنا.';
+      calEl.insertBefore(hint, calList);   /* not inside the 7-column grid */
+      calHint = hint;
+    }
+
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem('lttGcalLast') || 'null'); } catch (e) { last = null; }
+    if (last && last.ok === false) {
+      const dbg = document.createElement('div');
+      dbg.className = 'ltt-cal-rowerr';
+      dbg.style.marginTop = '8px';
+      dbg.textContent = 'آخر محاولة لجوجل: ' + last.status + ' — ' + String(last.body || '').slice(0, 160);
+      calList.appendChild(dbg);
+    }
+
+    const dayItems = (byDate[calPicked] || []).slice()
+      .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+    calList.textContent = '';
+    const cap = document.createElement('div');
+    cap.className = 'ltt-cal-daycap';
+    const picked = new Date(calPicked + 'T00:00:00');
+    cap.textContent = AR_DAYS[(picked.getDay() + 1) % 7] + ' ' + picked.getDate() + ' ' + AR_MONTHS[picked.getMonth()];
+    calList.appendChild(cap);
+    if (!dayItems.length) {
+      const empty = document.createElement('div');
+      empty.className = 'ltt-cal-empty';
+      empty.textContent = 'مفيش مواعيد في اليوم ده';
+      calList.appendChild(empty);
+      return;
+    }
+    dayItems.forEach((it) => {
+      const row = document.createElement('div');
+      row.className = 'ltt-cal-row' + (it.done ? ' is-done' : '');
+      const t = document.createElement('span');
+      t.className = 'ltt-cal-rowtitle';
+      t.textContent = it.title || '';
+      const tm = document.createElement('span');
+      tm.className = 'ltt-cal-rowtime';
+      tm.textContent = it.time ? it.time : '';
+      const gm = metaOf(it.id);
+      if (it.cal && !gm.eventId && gm.error) {
+        const bad = document.createElement('span');
+        bad.className = 'ltt-cal-rowerr';
+        bad.textContent = 'ما اتضافش';
+        tm.appendChild(bad);
+      }
+      row.appendChild(t);
+      row.appendChild(tm);
+      calList.appendChild(row);
+    });
+  }
+
+  function showCalendar() {
+    buildCalendar();
+    calEl.style.display = 'flex';
+    renderCalendar();
+  }
+  function hideCalendar() {
+    if (calEl) calEl.style.display = 'none';
+  }
+
+  /* Build tag, shown small in the corner, plus a self-update: if the deployed
+     version.json is newer than this copy, drop the offline copy and reload once so
+     a phone stuck on an old copy heals itself. */
+  /* ---- Week screen: today first, finished past days out of the way ----
+     His words: «الأيام اللي تخلص تطلع فوق ومتبانش، والنهارده يبان في الأول».
+     Style only: no nodes are moved, so React never fights this and the screen
+     cannot loop. A past day with something still open stays visible. */
+  let arrangingWeek = false;
+  function arrangeWeek() {
+    if (arrangingWeek) return;
+    const screen = document.querySelector('.tz-screen.tz-week-swipe');
+    if (!screen) return;
+    const cards = Array.prototype.slice.call(screen.querySelectorAll(':scope > .tz-weekcard'));
+    if (cards.length < 5) return;
+    const m = WEEK_RE.exec(location.hash || '');
+    if (!m) return;
+    arrangingWeek = true;
+    try {
+      if (screen.style.display !== 'flex') {
+        screen.style.display = 'flex';
+        screen.style.flexDirection = 'column';
+      }
+      const start = weekStartOf(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const end = new Date(start.getTime());
+      end.setDate(end.getDate() + 6);
+      const allPast = end.getTime() < today.getTime();
+
+      Array.prototype.forEach.call(screen.children, (el) => {
+        let ord = '5';
+        if (el.classList.contains('tz-weeknav')) ord = '-5';
+        else if (el.classList.contains('tz-weekcard')) ord = el.classList.contains('is-today') ? '0' : '1';
+        if (el.style.order !== ord) el.style.order = ord;
+      });
+
+      cards.forEach((card, i) => {
+        const d = new Date(start.getTime());
+        d.setDate(d.getDate() + i);
+        let hide = false;
+        if (!allPast && d.getTime() < today.getTime()) {
+          const open = Array.prototype.some.call(card.querySelectorAll('button'),
+            (b) => /^تم:/.test((b.textContent || '').trim()));
+          hide = !open;   /* finished past day: gone. Still open: stays. */
+        }
+        const want = hide ? 'none' : '';
+        if (card.style.display !== want) card.style.display = want;
+      });
+    } catch (e) { /* leave the week exactly as the app drew it */ }
+    arrangingWeek = false;
+  }
+
+  /* ---- Google Calendar: only the items George marks himself ----
+     The token lives in memory only (client-side token model, no secret, no refresh
+     token). Nothing is ever added automatically: an event is created only when he
+     ticks «أضف في تقويم جوجل كمان» in the add screen of a dated item. */
+  const GCAL_ID = '695132714470-hrnr161p3s3q9v32icvvqecoa83qnfk0.apps.googleusercontent.com';
+  const GCAL_SCOPE = 'https://www.googleapis.com/auth/calendar.events';
+  const GCAL_TZ = 'Africa/Cairo';
+  const LEAD_CHOICES = [
+    { label: 'أسبوع', minutes: 10080 },
+    { label: 'يومين', minutes: 2880 },
+    { label: 'يوم', minutes: 1440 },
+    { label: 'ساعتين', minutes: 120 },
+    { label: 'ساعة', minutes: 60 },
+  ];
+
+  function loadTok() {
+    try {
+      /* the token outlives a reload and an app restart until it expires: one consent,
+         not one per visit */
+
+      const j = JSON.parse(localStorage.getItem('lttGtok') || 'null');
+      if (j && j.t && Date.now() < Number(j.e) - 60000) { gToken = j.t; gTokenExp = Number(j.e); }
+    } catch (e) { /* no saved token */ }
+  }
+  function saveTok() {
+    try { localStorage.setItem('lttGtok', JSON.stringify({ t: gToken, e: gTokenExp })); } catch (e) { /* ignore */ }
+  }
+  loadTok();
+
+  pickRedirectToken();
+
+  function ensureGis() {
+    if (gisPromise) return gisPromise;
+    gisPromise = new Promise((res, rej) => {
+      if (window.google && google.accounts && google.accounts.oauth2) { res(); return; }
+      const sc = document.createElement('script');
+      sc.src = 'https://accounts.google.com/gsi/client';
+      sc.async = true;
+      sc.defer = true;
+      sc.onload = () => res();
+      sc.onerror = () => rej(new Error('gis'));
+      (document.head || document.documentElement).appendChild(sc);
+    });
+    return gisPromise;
+  }
+
+  /* Must run inside the click: the browser only opens the consent window while the
+     tap is still fresh, so the GIS script is preloaded when the panel opens. */
+  function gcalTokenNow() {
+    const ask = new Promise((res, rej) => {
+      if (gToken && Date.now() < gTokenExp - 60000) { res(gToken); return; }
+      if (!(window.google && google.accounts && google.accounts.oauth2)) { rej(new Error('gis')); return; }
+      if (!gisClient) {
+        gisClient = google.accounts.oauth2.initTokenClient({
+          client_id: GCAL_ID,
+          scope: GCAL_SCOPE,
+          ux_mode: 'popup',
+          callback: (r) => {
+            if (r && r.access_token) {
+              gToken = r.access_token;
+              gTokenExp = Date.now() + (Number(r.expires_in || 3600) * 1000);
+              gScope = String(r.scope || '');
+              saveTok();   /* the next save reuses it: no consent screen again */
+              if (gScope && gScope.indexOf('calendar') < 0) {
+                rej(new Error('الصلاحية الممنوحة مفيهاش تقويم — ' + gScope));
+                return;
+              }
+              res(gToken);
+            } else { rej(new Error('no-token')); }
+          },
+        });
+      }
+      gisClient.requestAccessToken({ prompt: gToken ? '' : 'consent' });
+    });
+    /* a blocked or abandoned consent window must not hang the save */
+    const timeout = new Promise((res, rej) => {
+      setTimeout(() => rej(new Error('timeout')), 20000);
+    });
+    return Promise.race([ask, timeout]);
+  }
+
+  function panelField(labelText) {
+    const fields = Array.from(document.querySelectorAll('.tz-panel-wrap .tz-field'));
+    return fields.find((f) => {
+      const l = f.querySelector('.tz-field-label');
+      return l && (l.textContent || '').indexOf(labelText) >= 0;
+    }) || null;
+  }
+
+  /* The item's own «فكّرني قبلها» becomes the default alert for the event. */
+  function leadFromPanel() {
+    const f = panelField('فكّرني قبلها');
+    if (!f) return null;
+    const on = Array.from(f.querySelectorAll('button.tz-chip'))
+      .find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (!on) return null;
+    const t = (on.textContent || '').trim();
+    if (t === 'بدون') return 0;
+    const map = { '١٥ د': 15, '٣٠ د': 30, 'ساعة': 60, 'ساعتين': 120, 'يوم': 1440, 'يومين': 2880, 'أسبوع': 10080, 'أسبوعين': 20160 };
+    return map[t] === undefined ? null : map[t];
+  }
+
+  function markCalChip() {
+    if (!calBox) return;
+    const chips = calBox.querySelectorAll('button.tz-chip');
+    Array.prototype.forEach.call(chips, (b) => {
+      const m = Number(b.getAttribute('data-min'));
+      const on = calLeads.indexOf(m) >= 0;
+      b.className = 'tz-chip' + (on ? ' is-on' : '');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* One alert by default (his own «فكّرني قبلها»), and he can tick as many as he likes. */
+  function seedLeads() {
+    if (calLeadsTouched || calLeads.length) return;
+    const d = leadFromPanel();
+    calLeads = (d !== null && d > 0) ? [d] : [];
+  }
+
+  function buildCalBox() {
+    const box = document.createElement('section');
+    box.className = 'tz-block ltt-gcal-block';
+    const head = document.createElement('h3');
+    head.className = 'tz-block-title';
+    head.textContent = 'تقويم جوجل';
+    const row = document.createElement('label');
+    row.className = 'tz-field ltt-gcal-row';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = 'ltt-gcal-add';
+    cb.checked = calAdd;
+    cb.addEventListener('change', () => {
+      calAdd = !!cb.checked;
+      if (calAdd) { seedLeads(); ensureGis().catch(() => {}); }
+      markCalChip();
+      const leadRow = box.querySelector('.ltt-gcal-lead');
+      if (leadRow) leadRow.style.display = calAdd ? '' : 'none';
+    });
+    const txt = document.createElement('span');
+    txt.textContent = 'أضف في تقويم جوجل كمان';
+    row.appendChild(cb);
+    row.appendChild(txt);
+    box.appendChild(head);
+    box.appendChild(row);
+
+    const leadField = document.createElement('div');
+    leadField.className = 'tz-field ltt-gcal-lead';
+    if (!calAdd) leadField.style.display = 'none';
+    const lab = document.createElement('span');
+    lab.className = 'tz-field-label';
+    lab.textContent = 'التنبيه قبلها';
+    const chips = document.createElement('div');
+    chips.className = 'tz-chips';
+    LEAD_CHOICES.forEach((c) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tz-chip';
+      b.setAttribute('data-min', String(c.minutes));
+      b.textContent = c.label;
+      b.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (!calLeadsTouched) { calLeads = []; calLeadsTouched = true; }
+        const at = calLeads.indexOf(c.minutes);
+        if (at >= 0) calLeads.splice(at, 1); else calLeads.push(c.minutes);
+        markCalChip();
+      });
+      chips.appendChild(b);
+    });
+    leadField.appendChild(lab);
+    leadField.appendChild(chips);
+    box.appendChild(leadField);
+
+    const hint = document.createElement('p');
+    hint.className = 'tz-hint';
+    hint.textContent = 'مفيش إضافة تلقائية: البنود اللي تعلّمها هنا بس هي اللي بتظهر في تاب «التقويم» وتتضاف في تقويم جوجل.';
+    box.appendChild(hint);
+    return box;
+  }
+
+  /* The panel is React's: keep our block in place across its redraws. */
+  function ensureCalBox() {
+    const body = document.querySelector('.tz-panel-wrap .tz-panel-body');
+    const remDate = document.querySelector('#ltt-rem-date');
+    const hasDate = !!document.querySelector('#tz-date-input') || !!(remDate && remDate.value);
+    if (!body || !hasDate) {
+      /* no date here (or the panel is gone): no calendar block, next one starts clean */
+      if (calBox && calBox.parentElement) calBox.parentElement.removeChild(calBox);
+      calBox = null;
+      calAdd = false;
+      calLeads = [];
+      calLeadsTouched = false;
+      return;
+    }
+    if (calBox && body.contains(calBox)) return;
+    if (!calBox) calBox = buildCalBox();
+    body.appendChild(calBox);
+    seedLeads();
+    markCalChip();
+  }
+
+  /* Reminders had a time but no day. This adds an optional day, compact, in the
+     same row as the time. Without a day the reminder behaves exactly as before. */
+  function ensureRemDate() {
+    const panel = document.querySelector('.tz-panel-wrap');
+    if (!panel) return;
+    if (panel.querySelector('#tz-date-input')) return;      /* the week panel brings its own */
+    const time = panel.querySelector('#tz-time-input');
+    if (!time) return;
+    if (panel.querySelector('#ltt-rem-date')) return;
+    const timeField = time.closest('.tz-field');
+    const host = timeField && timeField.parentElement;
+    if (!host) return;
+    const f = document.createElement('div');
+    f.className = 'tz-field';
+    const lab = document.createElement('label');
+    lab.className = 'tz-field-label';
+    lab.setAttribute('for', 'ltt-rem-date');
+    lab.textContent = 'اليوم (اختياري)';
+    const inp = document.createElement('input');
+    inp.type = 'date';
+    inp.id = 'ltt-rem-date';
+    inp.className = 'tz-input';
+    try {
+      const titleEl = panel.querySelector('#tz-title-input');
+      const t = titleEl ? (titleEl.value || '').trim() : '';
+      if (t) {
+        const d = readStore();
+        const it = (d.reminders || []).find((x) => (x.title || '').trim() === t);
+        if (it) {
+          const m = metaOf(it.id);
+          if (m.date) inp.value = m.date;
+        }
+      }
+    } catch (e) { /* no prefill */ }
+    inp.addEventListener('change', () => { ensureCalBox(); });
+    f.appendChild(lab);
+    f.appendChild(inp);
+    host.appendChild(f);
+  }
+
+  /* Writes the day (and the calendar mark) onto the reminder the app just saved. */
+  function markReminder(payload, onFound) {
+    const started = Date.now();
+    const tick = () => {
+      const d = readStore();
+      const list = Array.isArray(d.reminders) ? d.reminders : [];
+      let found = null;
+      for (let i = list.length - 1; i >= 0; i -= 1) {
+        const it = list[i];
+        if (!it) continue;
+        if ((it.title || '').trim() !== payload.title) continue;
+        if (payload.rid && it.id === payload.rid) { found = it; break; }
+        if (!found) found = it;
+      }
+      if (found) {
+        const patch = { date: payload.date, time: payload.time || '' };
+        if (payload.cal) { patch.cal = true; patch.leads = payload.leads.slice(); }
+        setMeta(found.id, patch);
+        const merged = Object.assign({}, found, {
+          date: payload.date,
+          time: payload.time || found.time || '',
+          cal: payload.cal === true,
+          calLeads: payload.leads.slice(),
+          calLead: payload.leads[0],
+        });
+        if (calEl && getComputedStyle(calEl).display !== 'none') renderCalendar();
+        if (onFound) onFound(merged);
+        return;
+      }
+      if (Date.now() - started < 4000) { setTimeout(tick, 150); return; }
+      showToast('اتحفظ، بس اليوم مااتسجلش');
+    };
+    setTimeout(tick, 120);
+  }
+
+  /* The app rewrites its own item objects, so a day or a calendar mark written into
+     them is wiped by the next edit. They live here, keyed by item id. (ltt-meta) */
+  const META_KEY = 'looktictac.sync.meta';
+  function readMeta() {
+    try { return JSON.parse(localStorage.getItem(META_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function writeMeta(m) {
+    try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch (e) { /* full or blocked */ }
+  }
+  function setMeta(id, patch) {
+    if (!id) return;
+    const m = readMeta();
+    m[id] = Object.assign({}, m[id] || {}, patch);
+    writeMeta(m);
+  }
+  function metaOf(id) {
+    return readMeta()[id] || {};
+  }
+
+  function readStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function writeStore(d) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { /* full or blocked */ }
+  }
+
+  /* Which Google account took the consent: a second account is the classic reason
+     an event lands somewhere the user never looks. */
+  function gcalWhoami(tok) {
+    if (gEmail) return Promise.resolve(gEmail);
+    return fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + tok } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { gEmail = (j && j.email) || ''; return gEmail; })
+      .catch(() => '');
+  }
+
+  function localStamp(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':00';
+  }
+
+  function postEvent(item, tok) {
+    const body = { summary: item.title || 'تذكير', description: item.note || '' };
+    if (item.time && /^\d{2}:\d{2}/.test(item.time)) {
+      const start = new Date(item.date + 'T' + item.time + ':00');
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      body.start = { dateTime: localStamp(start), timeZone: GCAL_TZ };
+      body.end = { dateTime: localStamp(end), timeZone: GCAL_TZ };
+    } else {
+      const d = new Date(item.date + 'T00:00:00');
+      d.setDate(d.getDate() + 1);
+      body.start = { date: item.date };
+      body.end = { date: isoOf(d) };
+    }
+    const leads = (Array.isArray(item.calLeads) && item.calLeads.length ? item.calLeads : [item.calLead])
+      .map(Number).filter((m) => isFinite(m) && m > 0).slice(0, 5);
+    if (leads.length) {
+      body.reminders = { useDefault: false, overrides: leads.map((m) => ({ method: 'popup', minutes: m })) };
+    }
+    return fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then((r) => r.text().then((txt) => {
+      let j = null;
+      try { j = JSON.parse(txt); } catch (e) { /* not json */ }
+      /* keep the real answer where it can be read later, not only in a toast */
+      try {
+        localStorage.setItem('lttGcalLast', JSON.stringify({
+          at: Date.now(), status: r.status, ok: r.ok, body: String(txt).slice(0, 300),
+        }));
+      } catch (e) { /* ignore */ }
+      console.info('google calendar ' + r.status, String(txt).slice(0, 300));
+      if (!r.ok) {
+        const m = (j && j.error && (j.error.message || j.error.status)) || txt.slice(0, 120) || 'HTTP ' + r.status;
+        const err = new Error(r.status + ' — ' + m);
+        err.status = r.status;
+        throw err;
+      }
+      return j;
+    })).then((j) => {
+      setMeta(item.id, { eventId: j.id, error: '' });
+      if (calEl && getComputedStyle(calEl).display !== 'none') renderCalendar();
+      gcalWhoami(tok).then((mail) => {
+        showToast('اتضاف في تقويم جوجل' + (mail ? ' (' + mail + ')' : ''));
+      });
+      return j;
+    }).catch((err) => {
+      setMeta(item.id, { error: String(err.message || err).slice(0, 120) });
+      if (calEl && getComputedStyle(calEl).display !== 'none') renderCalendar();
+      console.error('google calendar:', err && err.message);
+      showToast('اتحفظ، بس جوجل رفض: ' + String(err.message || err).slice(0, 90));
+    });
+  }
+
+  /* Wait for the app to write the new item, then mark it. The Google event is a
+     separate step: the mark is George's own, so it lands even if Google fails. */
+  function markItem(payload, onFound) {
+    const started = Date.now();
+    const tick = () => {
+      const d = readStore();
+      const list = Array.isArray(d.week) ? d.week : [];
+      let found = null;
+      for (let i = list.length - 1; i >= 0; i -= 1) {
+        const it = list[i];
+        if (!it || it.cal) continue;
+        if (it.date !== payload.date) continue;
+        if ((it.title || '').trim() !== payload.title) continue;
+        found = it;
+        break;
+      }
+      if (found) {
+        setMeta(found.id, { cal: true, leads: payload.leads.slice() });
+        const merged = Object.assign({}, found, { cal: true, calLeads: payload.leads.slice(), calLead: payload.leads[0] });
+        if (calEl && getComputedStyle(calEl).display !== 'none') renderCalendar();
+        if (onFound) onFound(merged);
+        return;
+      }
+      if (Date.now() - started < 4000) { setTimeout(tick, 150); return; }
+      showToast('اتحفظ، بس الإضافة للتقويم ما تمتش');
+    };
+    setTimeout(tick, 120);
+  }
+
+  /* Save clicked in the dated add panel with the box ticked. */
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    const btn = t.closest('.tz-panel-wrap .tz-btn.is-primary');
+    if (!btn || !calAdd) return;
+    const panel = btn.closest('.tz-panel-wrap');
+    const titleEl = panel.querySelector('#tz-title-input');
+    const dateEl = panel.querySelector('#tz-date-input');
+    const remDateEl = panel.querySelector('#ltt-rem-date');
+    const noteEl = panel.querySelector('#tz-note-input');
+    const title = titleEl ? (titleEl.value || '').trim() : '';
+    const isWeek = !!dateEl;
+    const date = isWeek ? (dateEl.value || '') : (remDateEl ? (remDateEl.value || '') : '');
+    if (!title || !date) return;
+
+    if (!isWeek) {
+      /* a reminder: the day is his to set, and it never touches Google by itself */
+      const timeEl = panel.querySelector('#tz-time-input');
+      const before = readStore();
+      const prev = (before.reminders || []).find((x) => (x.title || '').trim() === title);
+      const leadsR = calLeads.filter((m) => Number(m) > 0).slice(0, 5);
+      const payloadR = {
+        title, date, leads: leadsR, cal: !!calAdd, time: timeEl ? (timeEl.value || '') : '',
+        rid: prev ? prev.id : null,
+      };
+      const wantCal = !!calAdd;
+      calAdd = false;
+      if (!wantCal) { markReminder(payloadR, null); return; }
+      if (inAppBrowser()) { markReminder(payloadR, () => showGoogleHelp('webview')); return; }
+      if (firefoxMobile()) { markReminder(payloadR, () => showGoogleHelp('firefox')); return; }
+      const tokenR = gcalTokenNow();
+      tokenR.catch(() => { /* handled below */ });
+      markReminder(payloadR, (item) => {
+        tokenR.then((tok) => postEvent(item, tok)).catch(() => showGoogleHelp('timeout'));
+      });
+      return;
+    }
+    if (!calAdd) return;
+    if (!calLeads.length) seedLeads();
+    const picked = calLeads.filter((m) => Number(m) > 0);
+    const leads = (picked.length ? picked : [60]).slice(0, 5);
+    const payload = { title, date, leads };
+    calAdd = false;
+    if (inAppBrowser()) {
+      /* Google blocks OAuth in embedded webviews: do not even try, just say it */
+      markItem(payload, () => showGoogleHelp('webview'));
+      return;
+    }
+    if (firefoxMobile()) {
+      /* Firefox on Android blocks the popup by default: say it, keep the item */
+      markItem(payload, () => showGoogleHelp('firefox'));
+      return;
+    }
+    /* ask Google now, while the tap is fresh: the consent window only opens then */
+    const tokenPromise = gcalTokenNow();
+    tokenPromise.catch(() => { /* handled below, the item still gets marked */ });
+    markItem(payload, (item) => {
+      tokenPromise
+        .then((tok) => postEvent(item, tok))
+        .catch(() => showGoogleHelp('timeout'));
+    });
+  }, true);
+
+  /* Preload the Google script as soon as a dated panel opens, so the consent
+     window opens on the tap itself instead of after a network wait. */
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.tz-panel-wrap')) return;
+    setTimeout(() => {
+      if (document.querySelector('#tz-date-input')) ensureGis().catch(() => {});
+    }, 60);
+  }, true);
+
+  /* ---- When Google refuses to run: in-app browsers and the installed app ----
+     Google blocks OAuth inside embedded webviews (Facebook, Instagram, WhatsApp,
+     Line), so opening the consent window there only ends on a blank page. Detect
+     it, keep the item saved, and tell him how to get to Chrome. */
+  function firefoxMobile() {
+    const ua = navigator.userAgent || '';
+    return /Firefox|FxiOS/i.test(ua) && /Android/i.test(ua);
+  }
+  function inAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|; wv\)/i.test(ua);
+  }
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) { /* older browser */ }
+    return navigator.standalone === true;
+  }
+  function appUrl() {
+    return location.origin + location.pathname;
+  }
+
+  let ghelpEl = null;
+  function showGoogleHelp(reason) {
+    try {
+      if (!ghelpEl) {
+        ghelpEl = document.createElement('div');
+        ghelpEl.className = 'ltt-ghelp';
+        ghelpEl.setAttribute('role', 'dialog');
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'ltt-ghelp-x';
+        x.textContent = '✕';
+        x.addEventListener('click', () => { ghelpEl.className = 'ltt-ghelp'; });
+        const p = document.createElement('p');
+        const row = document.createElement('div');
+        row.className = 'ltt-ghelp-row';
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'ltt-ghelp-go';
+        go.textContent = 'افتح في كروم';
+        go.addEventListener('click', () => {
+          const u = appUrl();
+          if (/android/i.test(navigator.userAgent)) {
+            location.href = 'intent://' + u.replace(/^https?:\/\//, '') +
+              '#Intent;scheme=https;package=com.android.chrome;end';
+          } else {
+            window.open(u, '_blank');
+          }
+        });
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'ltt-ghelp-copy';
+        copy.textContent = 'انسخ اللينك';
+        copy.addEventListener('click', () => {
+          const u = appUrl();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(u).then(() => showToast('اتنسخ اللينك'), () => showToast(u));
+              return;
+            }
+          } catch (e) { /* fall through */ }
+          showToast(u);
+        });
+        row.appendChild(go);
+        row.appendChild(copy);
+        const redir = document.createElement('button');
+        redir.type = 'button';
+        redir.className = 'ltt-ghelp-copy';
+        redir.textContent = 'جرّب تسجيل الدخول بالتحويل';
+        redir.addEventListener('click', () => {
+          /* ux_mode redirect leaves the app and comes back with the token in the hash.
+             Only by his own tap, never on its own. */
+          ensureGis().then(() => {
+            const c = google.accounts.oauth2.initTokenClient({
+              client_id: GCAL_ID,
+              scope: GCAL_SCOPE,
+              ux_mode: 'redirect',
+              redirect_uri: appUrl(),
+              callback: () => {},
+            });
+            c.requestAccessToken({ prompt: '' });
+          }).catch(() => showToast('جوجل مش متاح دلوقتي'));
+        });
+        row.appendChild(redir);
+        ghelpEl.appendChild(x);
+        ghelpEl.appendChild(p);
+        ghelpEl.appendChild(row);
+        (document.body || document.documentElement).appendChild(ghelpEl);
+      }
+      const msg = reason === 'webview'
+        ? 'جوجل بيمنع تسجيل الدخول من جوّه التطبيقات (فيسبوك/انستجرام/واتساب). البند اتحفظ عادي — افتح البرنامج في كروم وسجّل البند من هناك عشان يتضاف للتقويم.'
+        : (reason === 'firefox'
+          ? 'فايرفوكس على الأندرويد بيحجب النوافذ المنبثقة، فنافذة جوجل مابتفتحش. البند اتحفظ عادي — افتح البرنامج في كروم عشان تضيفه للتقويم.'
+          : 'جوجل مارجعش رد (النافذة اتقفلت أو اتحجبت). البند اتحفظ عادي — جرّب تفتح البرنامج في كروم، أو اسمح بالنوافذ المنبثقة وأعد المحاولة.');
+      ghelpEl.querySelector('p').textContent = msg;
+      ghelpEl.className = 'ltt-ghelp is-open';
+    } catch (e) { /* the item is saved either way */ }
+  }
+
+  /* the redirect path returns with the token in the hash */
+  function pickRedirectToken() {
+    try {
+      const h = location.hash || '';
+      if (h.indexOf('access_token=') < 0) return;
+      const q = {};
+      h.replace(/^#/, '').split('&').forEach((kv) => {
+        const i = kv.indexOf('=');
+        if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
+      });
+      if (q.access_token) {
+        gToken = q.access_token;
+        gTokenExp = Date.now() + (Number(q.expires_in || 3600) * 1000);
+        gScope = String(q.scope || '');
+        saveTok();
+        showToast('تم تسجيل الدخول لجوجل — احفظ البند تاني');
+      }
+      if (history.replaceState) realReplace.call(history, history.state, '', location.pathname + location.search);
+    } catch (e) { /* ignore */ }
+  }
+
+  const BUILD = 'v17';
+  try {
+    const badge = document.createElement('div');
+    badge.className = 'ltt-ver';
+    badge.textContent = BUILD;
+    (document.body || document.documentElement).appendChild(badge);
+  } catch (e) { /* no badge: behaviour is the same */ }
+  try {
+    fetch('./version.json?b=' + Date.now(), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || !j.v) return;
+        const norm = (x) => String(x).trim().toLowerCase().replace(/^v/, '');
+        if (norm(j.v) === norm(BUILD)) return;
+        try {
+          /* one attempt per build, so a mismatch can never become a reload loop */
+          if (sessionStorage.getItem('lttBuild') === norm(j.v)) return;
+          sessionStorage.setItem('lttBuild', norm(j.v));
+        } catch (e) { /* ignore */ }
+        try {
+          if (navigator.serviceWorker) {
+            navigator.serviceWorker.getRegistrations()
+              .then((rs) => rs.forEach((r) => r.unregister()))
+              .catch(() => {});
+          }
+        } catch (e) { /* ignore */ }
+        try { caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {}); } catch (e) { /* ignore */ }
+        location.replace(location.pathname + '?fresh=' + Date.now());
+      })
+      .catch(() => {});
+  } catch (e) { /* offline: nothing to compare against */ }
+})();
+</script>
+</body>
+</html>
