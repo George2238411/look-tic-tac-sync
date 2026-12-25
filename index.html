@@ -11,27 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="look tic tac">
 <meta http-equiv="cache-control" content="no-cache">
-
-
-
-<style>
-:root{--tz-cream: #faf1e6;--tz-cream-2: #f5e9da;--tz-card: #ffffff;--tz-plum: #5b2a46;--tz-plum-deep: #48203a;--tz-ink: #33232c;--tz-ink-2: #6b5760;--tz-gold: #c08a1e;--tz-gold-soft: #fbf0d5;--tz-gold-ink: #6f5109;--tz-green: #2c6b4f;--tz-green-soft: #e9f1e7;--tz-line: #ecdfcf;--tz-danger: #9c2b2b;--tz-font: "Noto Kufi Arabic", "Cairo", "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif}html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.tz-app{box-sizing:border-box;font-family:var(--tz-font);background:var(--tz-cream);color:var(--tz-ink);max-width:430px;margin:0 auto;padding:14px 14px 22px;border-radius:26px;line-height:1.5;-webkit-font-smoothing:antialiased}.tz-app *{box-sizing:border-box}.tz-topline{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-bottom:6px}.tz-badge{background:var(--tz-plum);color:var(--tz-cream);font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}.tz-topline-note{font-size:12px;color:var(--tz-ink-2)}.tz-head{margin:0 0 12px}.tz-title{font-size:26px;font-weight:700;line-height:1.5;margin:0 0 8px;letter-spacing:-.01em;color:var(--tz-plum-deep)}.tz-sub{margin:0;font-size:13px;color:var(--tz-ink-2)}.tz-tabs{display:flex;gap:4px;background:var(--tz-cream-2);border-radius:16px;padding:4px;margin-bottom:14px}.tz-tab{flex:1;min-height:44px;border:1.5px solid #c9b29a;background:#fff;color:var(--tz-plum-deep);font-family:inherit;font-size:15px;font-weight:600;border-radius:13px;cursor:pointer}.tz-tab.is-on{background:var(--tz-plum);border-color:var(--tz-plum-deep);color:#fff;box-shadow:0 1px 3px #48203a38}.tz-addbar{width:100%;display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 12px;background:var(--tz-cream-2);border:1.5px dashed #d9c3a9;border-radius:16px;font-family:inherit;font-size:15px;color:var(--tz-ink-2);cursor:pointer;margin-bottom:16px}.tz-add-plus{width:34px;height:34px;flex:none;border-radius:50%;background:var(--tz-plum);color:#fff;font-size:20px;line-height:34px;text-align:center}.tz-add-text{text-align:start}.tz-group{margin-bottom:16px}.tz-group-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}.tz-group-label{font-size:15px;font-weight:700;color:var(--tz-plum-deep);display:inline-flex;align-items:center;gap:5px}.tz-star{color:#8a5a12;font-size:14px}.tz-count{min-width:22px;height:22px;border-radius:11px;background:var(--tz-plum);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}.tz-group-note{font-size:12px;color:var(--tz-ink-2)}.tz-list{display:flex;flex-direction:column;gap:9px}.tz-item{display:flex;flex-direction:column;gap:6px}.tz-row{display:flex;align-items:center;gap:8px;background:var(--tz-card);border:1px solid var(--tz-line);border-radius:16px;padding:8px 8px 8px 6px;box-shadow:0 1px 2px #5b2a460d}.tz-item.is-dragging .tz-row{border-color:var(--tz-plum);box-shadow:0 6px 14px #5b2a462e}.tz-row.is-done{background:#fdfaf6}.tz-handle{flex:none;width:30px;min-height:44px;border:0;background:transparent;color:#7d6858;font-size:17px;cursor:grab;touch-action:none;border-radius:10px}.tz-handle:active{cursor:grabbing}.tz-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}.tz-row-title{border:0;background:transparent;padding:0;font-family:inherit;font-size:16px;font-weight:600;color:var(--tz-ink);text-align:start;cursor:pointer;line-height:1.4}.tz-row-title.is-static{color:var(--tz-ink-2)}.tz-row.is-done .tz-row-title{text-decoration:line-through;color:#8b7a84}.tz-meta{display:flex;flex-wrap:wrap;gap:6px}.tz-pill{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--tz-cream-2);color:var(--tz-ink-2);white-space:nowrap}.tz-pill.is-gold{background:var(--tz-gold-soft);color:var(--tz-gold-ink)}.tz-pill.is-green{background:var(--tz-green-soft);color:var(--tz-green)}.tz-pill.is-quiet{background:#f6f1ec;color:var(--tz-ink-2)}.tz-row-actions{flex:none;display:flex;flex-direction:column;gap:6px}.tz-check{width:44px;height:44px;border-radius:50%;border:1px solid #d8e4d6;background:var(--tz-green-soft);color:var(--tz-green);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.tz-check.is-round{background:transparent;border:1.5px solid #dcc9b5;color:transparent}.tz-dayrow.is-done .tz-check.is-round{background:var(--tz-green);border-color:var(--tz-green);color:#fff}.tz-more{width:44px;height:44px;border-radius:50%;border:1px solid var(--tz-line);background:#fbf7f2;color:var(--tz-ink-2);font-size:16px;cursor:pointer}.tz-restore{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-plum);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.tz-menu{display:flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--tz-line);border-radius:14px;padding:8px}.tz-menu-item{flex:1 1 44%;min-height:44px;border-radius:11px;border:1px solid var(--tz-line);background:#fdf9f4;color:var(--tz-ink);font-family:inherit;font-size:13px;cursor:pointer}.tz-donebar{width:100%;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border:1px solid var(--tz-line);border-radius:14px;background:#fdf8f2;font-family:inherit;font-size:14px;color:var(--tz-ink-2);cursor:pointer;margin-bottom:12px}.tz-donebar-count{min-width:22px;height:22px;border-radius:11px;background:#e3d5c6;color:#4a3b33;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}.tz-chevron{margin-inline-start:auto;color:var(--tz-ink-2)}.tz-notif{background:var(--tz-plum);color:#fff;border-radius:18px;padding:12px 14px 14px}.tz-notif-head{display:flex;align-items:center;gap:7px;font-size:12px;color:#e9d7e1;margin-bottom:6px}.tz-bell{color:#f2c55c;font-size:14px}.tz-notif-title{font-size:16px;font-weight:600;margin-bottom:12px}.tz-notif-actions{display:flex;gap:8px}.tz-btn{flex:1;min-height:46px;border-radius:13px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 12px}.tz-btn.is-primary{background:var(--tz-gold);border-color:var(--tz-gold);color:#2f1f05}.tz-notif .tz-btn.is-primary{background:var(--tz-gold);color:#2f1f05}.tz-btn.is-ghost{background:#ffffff1f;border-color:#fff6;color:#fff}.tz-btn.is-danger{background:#fff;border-color:#e3b6b6;color:var(--tz-danger)}.tz-btn:disabled{opacity:.55;cursor:default}.tz-panel-wrap{margin-bottom:12px}.tz-panel{display:flex;flex-direction:column;max-height:460px;background:#fff;border:1.5px solid var(--tz-plum);border-radius:18px;box-shadow:0 8px 20px #3a28301f;overflow:hidden;scroll-margin-top:10px}.tz-panel-head{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#fffaf3;border-bottom:1px solid var(--tz-line)}.tz-panel-title{font-size:15px;font-weight:700;color:var(--tz-plum-deep)}.tz-panel-kind{font-size:12px;color:var(--tz-ink-2);margin-inline-end:auto}.tz-panel-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 10px 6px;display:flex;flex-direction:column;gap:9px}.tz-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.tz-pair>*{min-width:0}.tz-solo{display:block}@media (max-width: 359px){.tz-pair{grid-template-columns:1fr}}.tz-block{display:flex;flex-direction:column;gap:7px;padding:8px 9px 9px;border:1px solid var(--tz-line);border-radius:14px;background:#fffdfa}.tz-block-title{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:700;color:var(--tz-plum)}.tz-block-title:before{content:"";width:3px;height:14px;border-radius:2px;background:var(--tz-gold)}.tz-panel-actions{flex:none;display:flex;gap:8px;padding:8px 10px 9px;background:#fffaf3;border-top:1px solid var(--tz-line)}.tz-x{width:44px;height:44px;border:0;border-radius:12px;background:#f6efe7;color:var(--tz-ink-2);font-size:15px;cursor:pointer}.tz-field{display:flex;flex-direction:column;gap:6px}.tz-field-label{font-size:13px;font-weight:600;color:var(--tz-ink-2)}.tz-input{min-height:46px;border:1px solid var(--tz-line);border-radius:12px;background:#fdfaf6;padding:0 12px;font-family:inherit;font-size:15px;color:var(--tz-ink);width:100%}.tz-input.is-date{max-width:190px}.tz-hint{font-size:12px;color:var(--tz-ink-2)}.tz-checkline{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--tz-ink)}.tz-checkline input{width:20px;height:20px;accent-color:var(--tz-plum)}.tz-chips{display:flex;flex-wrap:wrap;gap:6px}.tz-chip{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--tz-line);background:#fdfaf6;color:var(--tz-ink);font-family:inherit;font-size:13px;cursor:pointer}.tz-chip.is-on{background:var(--tz-plum);border-color:var(--tz-plum);color:#fff}.tz-chip:disabled{opacity:.45}.tz-modes{display:flex;gap:6px;margin-bottom:12px}.tz-mode{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-ink-2);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}.tz-mode.is-on{background:var(--tz-plum);border-color:var(--tz-plum);color:#fff}.tz-week{display:flex;gap:6px;margin-bottom:12px}.tz-day{flex:1;min-height:66px;border-radius:14px;border:1px solid var(--tz-line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;cursor:pointer;position:relative;font-family:inherit}.tz-day-name{font-size:11px;color:var(--tz-ink-2)}.tz-day-num{font-size:16px;font-weight:700;color:var(--tz-ink)}.tz-day.is-on{background:var(--tz-plum);border-color:var(--tz-plum)}.tz-day.is-on .tz-day-name,.tz-day.is-on .tz-day-num{color:#fff}.tz-dot{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--tz-gold)}.tz-pickday{display:flex;align-items:center;gap:10px;margin-bottom:12px}.tz-pickday-label{font-size:13px;color:var(--tz-ink-2);white-space:nowrap}.tz-daycard{background:#fff;border:1px solid var(--tz-line);border-radius:18px;padding:12px 10px}.tz-daycard-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 4px 10px}.tz-daycard-title{font-size:16px;font-weight:700;color:var(--tz-plum-deep)}.tz-daycard-sub{font-size:12px;color:var(--tz-ink-2)}.tz-today{font-size:11px;font-weight:600;color:#fff;background:var(--tz-plum);border-radius:999px;padding:3px 9px}.tz-dayrow{display:flex;align-items:center;gap:8px;border:1px solid var(--tz-line);border-radius:14px;background:#fff;padding:8px 8px 8px 6px}.tz-dayrow.is-match{background:var(--tz-green-soft);border-color:#cfe0cc}.tz-dayrow.is-unsure{border-style:dashed;border-color:#dfc98f;background:#fffdf6}.tz-dayrow.is-done{background:#fdfaf6}.tz-timebox{flex:none;min-width:68px;min-height:44px;border-radius:11px;border:1px solid var(--tz-line);background:#f7f1e9;color:var(--tz-ink);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 6px}.tz-timebox.is-unsure{background:#f3ede2;color:var(--tz-ink-2)}.tz-dayrow .tz-row-main{align-items:flex-start}.tz-addrow{width:100%;min-height:48px;margin-top:10px;border:1.5px dashed #d9c3a9;border-radius:13px;background:#fdf8f2;color:var(--tz-ink-2);font-family:inherit;font-size:14px;cursor:pointer}.tz-note{font-size:12px;color:var(--tz-ink-2);margin:12px 2px 0;line-height:1.6}.tz-weeknav{display:flex;align-items:center;gap:8px;margin-bottom:12px}.tz-navbtn{width:44px;height:44px;flex:none;border-radius:13px;border:1px solid var(--tz-line);background:#fff;color:var(--tz-plum);font-size:18px;cursor:pointer}.tz-weeknav-label{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.tz-weeknav-label>span:first-child{font-size:15px;font-weight:700;color:var(--tz-plum-deep)}.tz-weeknav-sub{font-size:11px;color:var(--tz-ink-2)}.tz-weekcard{background:#fff;border:1px solid var(--tz-line);border-radius:16px;padding:6px 8px 8px;margin-bottom:9px}.tz-weekcard.is-today{border-color:#d9b7c9;box-shadow:inset 0 0 0 1px #f0dbe6}.tz-weekcard-head{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;background:transparent;font-family:inherit;cursor:pointer;padding:2px 4px}.tz-weekcard-title{font-size:14px;color:var(--tz-ink-2)}.tz-weekcard-title b{font-size:15px;color:var(--tz-ink)}.tz-weekcard-count{margin-inline-start:auto;font-size:11px;color:var(--tz-ink-2);background:var(--tz-cream-2);border-radius:999px;padding:3px 9px}.tz-weekrows{display:flex;flex-direction:column;gap:4px}.tz-weekrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-top:1px solid #f4ebe0;background:transparent;font-family:inherit;cursor:pointer;padding:2px 4px;text-align:start}.tz-weekrow.is-match{background:var(--tz-green-soft);border-radius:10px}.tz-wtime{flex:none;min-width:62px;font-size:12px;font-weight:600;color:var(--tz-ink-2);background:#f7f1e9;border-radius:8px;padding:4px 6px;text-align:center}.tz-wtime.is-unsure{background:#f3ede2}.tz-wtitle{flex:1;font-size:14px;color:var(--tz-ink);font-weight:600}.tz-weekrow.is-done .tz-wtitle{text-decoration:line-through;color:#8b7a84}.tz-wbell{color:var(--tz-gold);font-size:12px}.tz-save{margin:16px 2px 0;font-size:12px;color:var(--tz-ink-2);text-align:center;min-height:18px}@media (max-width: 360px){.tz-app{padding:12px 10px 18px}.tz-title{font-size:24px}.tz-day-name{font-size:10px}.tz-wtime{min-width:56px}}@media (max-width: 600px){.tz-app{width:100%;max-width:none;margin:0;padding:12px max(8px,env(safe-area-inset-right,0px)) 18px max(8px,env(safe-area-inset-left,0px));border-radius:0}.tz-week{gap:4px}.tz-day{min-width:0;padding-inline:1px}}.tz-topline{justify-content:flex-start;flex-wrap:wrap;gap:5px;margin-bottom:3px}.tz-head{margin-bottom:8px}.tz-title{margin-bottom:2px}.tz-tabs{margin-bottom:9px;padding:2px}.tz-addbar{min-height:46px;padding-block:5px;margin-bottom:9px}.tz-group{margin-bottom:9px}.tz-group-head{margin-bottom:4px}.tz-list{gap:5px}.tz-outlined{border:1px solid currentColor;border-radius:7px;padding:1px 8px 2px;font-weight:700}.tz-outlined-important,.tz-outlined-important .tz-star{color:var(--tz-danger)}.tz-outlined-normal{color:var(--tz-green)}.tz-outlined-pending{color:#27588a}.tz-outlined-done{color:var(--tz-plum)}.tz-row{gap:4px;padding:3px 4px;border-radius:14px}.tz-row .tz-handle{width:44px;padding:0}.tz-row .tz-row-main{gap:2px}.tz-row .tz-row-title{max-width:100%;overflow-wrap:anywhere}.tz-row .tz-meta{gap:3px}.tz-row .tz-meta:empty{display:none}.tz-row .tz-pill{padding-block:1px;padding-inline:6px}.tz-row .tz-row-actions{flex-direction:row;gap:0}.tz-row .tz-check,.tz-row .tz-more{border:0;position:relative;z-index:0;padding:0;background:transparent}.tz-row .tz-check:before,.tz-row .tz-more:before{content:"";position:absolute;z-index:-1;inset:5px;border-radius:50%;border:1px solid #d8e4d6;background:var(--tz-green-soft)}.tz-row .tz-more:before{border-color:var(--tz-line);background:#fbf7f2}.tz-modes,.tz-week,.tz-pickday{margin-bottom:7px}.tz-day{min-height:52px;gap:0;padding-bottom:7px}.tz-dot{bottom:4px}.tz-daycard{padding:7px 5px}.tz-daycard-head{gap:4px 7px;padding-bottom:5px}.tz-dayrow{gap:5px;padding:3px 4px;border-radius:12px}.tz-dayrow .tz-row-main{gap:2px}.tz-dayrow .tz-row-title{max-width:100%;overflow-wrap:anywhere}.tz-dayrow .tz-meta{gap:3px}.tz-dayrow .tz-pill{white-space:normal;padding-block:1px}.tz-dayrow .tz-timebox{min-width:62px}.tz-dayrow .tz-restore{padding-inline:6px}.tz-dayrow.is-done .tz-row-title{text-decoration:line-through;color:#725f69}.tz-day-completed{margin-top:6px}.tz-day-completed-title{display:flex;align-items:center;gap:5px;margin:0 2px 4px;font-size:14px}.tz-addrow{margin-top:6px;min-height:44px}.tz-app-back{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;margin-block:-9px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--tz-plum-deep);font:700 22px/1 system-ui,sans-serif;cursor:pointer;position:relative;z-index:0}.tz-app-back:before{content:"";position:absolute;inset:7px;z-index:-1;border:1px solid var(--tz-gold);border-radius:8px;background:var(--tz-gold-soft)}.tz-exit-hint{margin:3px 0;color:var(--tz-ink-2);font-size:13px}.tz-mode-day{background:#fff;color:var(--tz-plum-deep);border-color:#b992a8}.tz-mode-day.is-on{background:var(--tz-plum);color:#fff;border-color:var(--tz-plum)}.tz-mode-all{background:var(--tz-gold-soft);color:var(--tz-gold-ink);border-color:#d9bc77}.tz-mode-all.is-on{background:var(--tz-gold);color:#2f1f05;border-color:#a66e12}.tz-weeknav{margin-bottom:6px}.tz-weekcard{padding:1px 6px 2px;margin-bottom:5px;border-radius:12px}.tz-weekrows{gap:1px}.tz-weekrow{padding-block:1px}.tz-wimportant{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tz-danger);margin-inline:5px}.tz-pill.tz-important-pill{color:var(--tz-danger);background:#f8e5e5}.tz-week-swipe{touch-action:pan-y pinch-zoom}.tz-week-swipe .tz-weeknav-label{user-select:none}.tz-weekcard-title{font-weight:700;color:var(--tz-ink)}.tz-mode-all{background:var(--tz-green-soft);color:var(--tz-green);border-color:#8da99a}.tz-mode-all.is-on{background:var(--tz-green);color:#fff;border-color:var(--tz-green)}.tz-outlined-done{color:#645e61;background:#f2efee}.tz-donebar .tz-count,.tz-day-completed-title .tz-donebar-count{background:#645e61;color:#fff}.tz-notif-actions{gap:5px}.tz-notif-actions .tz-btn{padding-inline:4px;min-width:0}.tz-appname{font-size:19px;font-weight:800;color:var(--tz-plum);letter-spacing:.2px;direction:ltr}.tz-modal{position:static;display:grid;place-items:center;padding:10px 0 14px;background:#3a28301f;border-radius:16px;margin:0 0 10px}.tz-modal-card{width:100%;max-width:320px;background:#fffaf3;border:1px solid #e3d6c6;border-radius:18px;padding:18px 16px 14px;box-shadow:0 14px 34px #3a283038;text-align:center}.tz-modal-title{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--tz-plum)}.tz-modal-sub{margin:0 0 14px;font-size:14px;color:#6b5f63}.tz-modal-actions{display:flex;gap:8px;justify-content:center;width:100%}.tz-modal-actions .tz-btn{flex:1;min-width:0}.tz-modal .tz-btn.is-ghost{background:#fff;border-color:#d9c8b6;color:var(--tz-plum)}.tz-dayframe{display:inline-flex;align-items:baseline;border:1px solid var(--tz-line);background:var(--tz-cream-2);border-radius:9px;padding:1px 9px 2px;line-height:1.5}.tz-weekcard.is-today .tz-dayframe{background:#f8eaf0;border-color:#e3c8d6}@media (max-width: 380px){.tz-topline-note{display:none}}:root{--ds-page: #f4efec}html,body{background:#f4efec;-webkit-text-size-adjust:100%}.ds-card{display:block;min-height:100vh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-.tz-weekrow{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;border:0;border-top:1px solid #f4ebe0;background:transparent;padding:1px 2px;cursor:default}
-.tz-wedit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:40px;border:0;background:transparent;font-family:inherit;padding:0;text-align:start;cursor:pointer}
-.tz-wtick{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #dcc9b5;background:transparent;color:transparent;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.tz-wtick.is-on{background:var(--tz-green);border-color:var(--tz-green);color:#fff}
-.tz-wtick:disabled{opacity:.5;cursor:default}
-.tz-weekcard-head{cursor:default}
-.tz-backuprow{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--tz-line);border-radius:13px;background:#fff;color:var(--tz-plum);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.tz-backup-text{min-height:150px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;line-height:1.5;resize:vertical}
-.tz-topline{flex-wrap:nowrap}
-
-.tz-addmini{flex:none;margin-inline-start:auto;width:38px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #245a42;border-radius:8px;background:var(--tz-green);color:#fff;font-family:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 1px 2px #2c6b4f33}
-.tz-addmini:disabled{opacity:.5;cursor:default}
-.tz-backrow{width:100%;min-height:44px;margin-top:10px;border:1px solid var(--tz-line);border-radius:13px;background:#fff;color:var(--tz-plum);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.tz-appname{flex:none;white-space:nowrap}
-
-</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./app.css">
 <style>html,body{margin:0;background:#f4efec}</style>
 </head>
 <body>
@@ -54,6 +37,8 @@
     if (!Array.isArray(d.reminders)) d.reminders = [];
     if (!Array.isArray(d.week)) d.week = [];
     if (!Array.isArray(d.migrations)) d.migrations = [];
+    d.reminders = dedupe(d.reminders, 'reminders');
+    d.week = dedupe(d.week, 'week');
     d.migrations = d.migrations.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     return d;
   }
@@ -65,47 +50,103 @@
   }
   function same(a, b) { return canon(a) === canon(b); }
 
+
+  /* هوية البند: بالمحتوى مش بالـid، لأن البرنامج بيولّد ids جديدة كل مرة
+     فالدمج كان بيعتبر نفس البند بند جديد ويضيف نسخة زيادة. */
+  function normText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function itemKey(it, kind) {
+    if (!it || typeof it !== 'object') return null;
+    if (kind === 'week') return 'w|' + normText(it.date) + '|' + normText(it.time) + '|' + normText(it.title);
+    return 'r|' + normText(it.title) + '|' + normText(it.section) + '|' + normText(it.time);
+  }
+
+  /* بنود البرنامج الافتراضية (اللي البرنامج بيحطها لوحده على أي جهاز جديد):
+     ids على شكل card2026xxxx أو b52 أو seed-ny-... أو w7.
+     دي مش بيانات المستخدم، فمش بنرفعها ولا بننزّلها لو مش موجودة عنده أصلاً. */
+  var DEFAULT_ID = /^(card\d{8}|b\d{1,3}|seed-[a-z]+-.+|w\d{1,3})$/;
+  function isDefaultItem(it) { return !!(it && it.id && DEFAULT_ID.test(String(it.id))); }
+
+  function richer(a, b) {
+    if (!!a.done !== !!b.done) return !!a.done;
+    if (!!a.id !== !!b.id) return !!a.id;
+    return Object.keys(a).length > Object.keys(b).length;
+  }
+  function keyed(list, kind) {
+    var map = {}, order = [];
+    (list || []).forEach(function (it) {
+      if (!it || typeof it !== 'object') return;
+      var k = itemKey(it, kind) || ('id|' + it.id);
+      if (!map[k]) { map[k] = it; order.push(k); }
+      else if (richer(it, map[k])) { map[k] = it; }
+    });
+    return {
+    itemKey: itemKey, dedupe: dedupe, isDefaultItem: isDefaultItem, map: map, order: order };
+  }
+  function dedupe(list, kind) {
+    var k = keyed(list, kind);
+    return k.order.map(function (x) { return k.map[x]; });
+  }
+
   function byId(list) {
     var m = {};
     (list || []).forEach(function (it) { if (it && it.id) m[it.id] = it; });
     return m;
   }
 
-  /* دمج قائمة بند-بند بثلاث نسخ: قاعدة (آخر مزامنة) + محلي + بعيد */
-  function mergeList(baseList, localList, remoteList, stats) {
-    var b = byId(baseList), l = byId(localList), r = byId(remoteList);
-    var ids = {}, out = [];
-    Object.keys(l).forEach(function (id) { ids[id] = 1; });
-    Object.keys(r).forEach(function (id) { ids[id] = 1; });
-    Object.keys(b).forEach(function (id) { ids[id] = 1; });
-
-    function push(it, from) { out.push(clone(it)); if (from === 'local') stats.keptLocal++; else if (from === 'remote') stats.fromRemote++; }
-
-    /* ترتيب محلي أولاً ثم البعيد، عشان ترتيب جورج يفضل زي ما هو */
+  /* دمج قائمة بند-بند بثلاث نسخ: قاعدة (آخر مزامنة) + محلي + بعيد.
+     المطابقة بالمحتوى (تاريخ + وقت + عنوان + قسم)، عشان تغيّر الـid مايعملش نسخة جديدة. */
+  function mergeList(baseList, localList, remoteList, stats, kind) {
+    /* جهاز جديد ما لوش أي بند مشترك مع آخر مزامنة: ده مش حذف، ده جهاز لسه ما نزلش البيانات */
+    var bk = keyed(baseList, kind);
+    var baseKeys = bk.order.length;
+    function shares(list) {
+      var n = 0;
+      keyed(list, kind).order.forEach(function (k) { if (bk.map[k]) n++; });
+      return n;
+    }
+    var localFresh = baseKeys > 0 && shares(localList) === 0;
+    var remoteFresh = baseKeys > 0 && shares(remoteList) === 0;
+    var b = keyed(baseList, kind), l = keyed(localList, kind), r = keyed(remoteList, kind);
+    var out = [], seen = {};
+    function push(it, from) {
+      out.push(clone(it));
+      if (from === 'local') stats.keptLocal++; else if (from === 'remote') stats.fromRemote++;
+    }
     var order = [];
-    (localList || []).forEach(function (it) { if (it && it.id && order.indexOf(it.id) < 0) order.push(it.id); });
-    (remoteList || []).forEach(function (it) { if (it && it.id && order.indexOf(it.id) < 0) order.push(it.id); });
-    (baseList || []).forEach(function (it) { if (it && it.id && order.indexOf(it.id) < 0) order.push(it.id); });
+    l.order.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    r.order.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    b.order.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
 
-    order.forEach(function (id) {
-      var bi = b[id], li = l[id], ri = r[id];
+    order.forEach(function (k) {
+      if (seen[k]) return;
+      seen[k] = 1;
+      var bi = b.map[k], li = l.map[k], ri = r.map[k];
       if (li && ri) {
         if (same(li, ri)) return push(li, 'local');
+        /* نفس البند، والفرق بس في اليوم: اللي عليه يوم هو الأحدث */
+        var noFlags = function (o) { var c = clone(o); delete c.date; delete c.pin; return c; };
+        if (same(noFlags(li), noFlags(ri))) {
+          if (!li.date && ri.date) return push(ri, 'remote');
+          if (li.date && !ri.date) return push(li, 'local');
+          if (!li.pin && ri.pin) return push(ri, 'remote');
+          if (li.pin && !ri.pin) return push(li, 'local');
+        }
         if (bi && same(ri, bi)) return push(li, 'local');          /* البعيد ما اتغيرش: المحلي أحدث */
         if (bi && same(li, bi)) return push(ri, 'remote');         /* المحلي ما اتغيرش: البعيد أحدث */
-        if (!bi) { stats.conflicts.push({ id: id, local: li, remote: ri }); return push(ri, 'remote'); }
-        stats.conflicts.push({ id: id, local: li, remote: ri });   /* تعارض حقيقي: البعيد يكسب والمحلي بيتحفظ */
+        if (!bi) { stats.conflicts.push({ id: li.id || k, local: li, remote: ri }); return push(ri, 'remote'); }
+        stats.conflicts.push({ id: li.id || k, local: li, remote: ri });
         return push(ri, 'remote');
       }
       if (li && !ri) {
-        if (!bi) return push(li, 'local');                          /* جديد محلي */
+        if (!bi) { if (isDefaultItem(li)) return; return push(li, 'local'); } /* الافتراضي ما يترفعش */
+        if (remoteFresh) return push(li, 'local');                  /* الدرايف لسه افتراضي: مش حذف */
         stats.deletedRemote++; return;                              /* كان موجود واتحذف من الدرايف */
       }
       if (ri && !li) {
-        if (!bi) return push(ri, 'remote');                         /* جديد من الدرايف */
+        if (!bi) { if (isDefaultItem(ri)) return; return push(ri, 'remote'); } /* الافتراضي ما ينزلش */
+        if (localFresh) return push(ri, 'remote');                  /* الجهاز لسه جديد: مش حذف */
         stats.deletedLocal++; return;                               /* اتحذف محلي */
       }
-      /* مش موجود في الاتنين: اتحذف */
     });
     return out;
   }
@@ -132,8 +173,8 @@
     var l = normalize(local && local.data ? local.data : local);
     var r = normalize(remote && remote.data ? remote.data : remote);
     var doc = {
-      reminders: mergeList(b && b.reminders, l.reminders, r.reminders, stats),
-      week: mergeList(b && b.week, l.week, r.week, stats),
+      reminders: mergeList(b && b.reminders, l.reminders, r.reminders, stats, 'reminders'),
+      week: mergeList(b && b.week, l.week, r.week, stats, 'week'),
       migrations: (function () {
         var s = {};
         [].concat(b && b.migrations || [], l.migrations || [], r.migrations || []).forEach(function (t) { s[t] = 1; });
@@ -178,6 +219,7 @@
 
   return {
     clone: clone, normalize: normalize, same: same, merge3: merge3, mergeList: mergeList,
+    itemKey: itemKey, dedupe: dedupe,
     mergeMeta: mergeMeta, payload: payload, counts: counts, isEmpty: isEmpty, parsePayload: parsePayload, canon: canon
   };
 });
@@ -359,7 +401,7 @@
     if (bar) return;
     var css = document.createElement('style');
     css.textContent = [
-      '.lttd-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;display:flex;align-items:center;gap:10px;',
+      '.lttd-bar{position:static;margin:14px 12px 18px;display:flex;align-items:center;gap:10px;',
       'background:#fffdf9;border:1px solid #d9cfc7;border-radius:12px;padding:9px 12px;box-shadow:0 6px 20px rgba(0,0,0,.08);',
       'font:13px/1.4 "Noto Naskh Arabic",Tahoma,Arial,sans-serif;color:#20241f}',
       '.lttd-bar .t{flex:1;min-width:0}',
@@ -381,14 +423,47 @@
     barBtn = el('button', 'lttd-btn', 'اربط الدرايف');
     barBtn.type = 'button';
     barBtn.addEventListener('click', function () { onBarClick(); });
-    var imp = el('button', 'lttd-btn alt', 'استيراد نسخة');
-    imp.type = 'button';
-    imp.addEventListener('click', function () { importPanel(); });
     bar.appendChild(barText);
-    bar.appendChild(imp);
     bar.appendChild(barBtn);
-    document.body.appendChild(bar);
+    placeBar();
+    try { setInterval(placeBar, 700); } catch (e) {}
   }
+
+  /* الشريط جزء من المحتوى في آخر الشاشة، مش عايم فوقه */
+  function isShown(el) {
+    try {
+      var st = getComputedStyle(el);
+      return st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 0;
+    } catch (e) { return false; }
+  }
+  function screenHost() {
+    var cal = document.querySelector('.ltt-cal');
+    if (cal && isShown(cal)) return cal;
+    var home = document.querySelector('.ltt-home');
+    if (home && isShown(home)) return home;
+    var root = null;
+    for (var i = 0; i < document.body.children.length; i++) {
+      var c = document.body.children[i];
+      if (c.tagName === 'DIV' && c.className !== 'ltt-home' && c.className !== 'ltt-ver' && c.className !== 'lttd-bar' && isShown(c)) { root = c; break; }
+    }
+    return root || document.body;
+  }
+  function placeBar() {
+    try {
+      if (!bar) return;
+      var host = screenHost();
+      if (host && bar.parentElement !== host) host.appendChild(bar);
+    } catch (e) {}
+  }
+
+  function syncTimeText() {
+    try {
+      var j = readJSON('lttDrive.lastSync');
+      var d = (j && j.at) ? new Date(j.at) : new Date();
+      return d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+  function markSynced() { writeJSON('lttDrive.lastSync', { at: Date.now() }); }
 
   function setStatus(kind, detail) {
     if (!barText) return;
@@ -605,6 +680,7 @@
           }).catch(function () { /* النسخة الاحتياطية مش شرط */ });
         }).then(function () {
           writeJSON(BASE_KEY, { rev: payload.rev, data: doc, meta: meta });
+          markSynced();
           return payload.rev;
         });
       });
@@ -622,6 +698,24 @@
         setStatus('signin', 'اضغط عشان تربط الدرايف');
         return 'signin';
       }
+      var pendingClean = readJSON(CLEAN_KEY);
+      if (pendingClean && !pendingClean.pushed) {
+        return ensureFolder().then(function (folderId) {
+          return findFile(folderId, FILE_NAME).then(function (f) {
+            var revP = 0;
+            var readPrev = f ? readFile(f.id).then(function (txt) { try { revP = CORE().parsePayload(txt).rev || 0; } catch (e) {} }).catch(function () {}) : Promise.resolve();
+            return readPrev.then(function () {
+              var docC = readLocal();
+              return pushToDrive(docC, readMeta(), revP).then(function () {
+                pendingClean.pushed = true; pendingClean.pushedAt = new Date().toISOString();
+                writeJSON(CLEAN_KEY, pendingClean);
+                setStatus('ok', 'اتنضف جدول الأسبوع · ' + (docC.week || []).length + ' بند');
+                return 'cleaned';
+              });
+            });
+          });
+        });
+      }
       return ensureFolder().then(function (folderId) {
         return findFile(folderId, FILE_NAME).then(function (f) {
           var local = readLocal(), meta = readMeta(), base = readBase();
@@ -637,7 +731,6 @@
           /* 1) مفيش ملف على الدرايف */
           if (!f) {
             if (CORE().isEmpty(local)) { setStatus('ok', 'مفيش بيانات لسه'); return 'empty'; }
-            if (!base && !opts.approved) { firstRunUploadOnly(local, meta); setStatus('firstrun', 'اختار من النافذة'); return 'firstrun'; }
             return pushToDrive(local, meta, 0).then(function () { setStatus('ok', 'اتعمل ملف جديد على الدرايف'); return 'created'; });
           }
 
@@ -661,18 +754,25 @@
               });
             }
 
-            /* 3ب) أول مرة على الجهاز ده: اختيار صريح */
+            /* 3ب) أول مرة على الجهاز ده: دمج تلقائي، من غير أي اختيار */
             if (!base) {
               if (CORE().isEmpty(local)) {
                 writeLocal(remote.data, remote.meta);
                 writeJSON(BASE_KEY, { rev: remote.rev, data: remote.data, meta: remote.meta });
+                markSynced();
                 setStatus('ok', 'اتنزلت بيانات الدرايف');
                 if (appLoaded && canReload()) setTimeout(function () { location.reload(); }, 300);
                 return 'pulled';
               }
-              firstRunPanel(local, meta, remote);
-              setStatus('firstrun', 'اختار من النافذة');
-              return 'firstrun';
+              var m0 = CORE().merge3(null, { data: local, meta: meta }, remote);
+              writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: remote.data, meta: remote.meta });
+              writeLocal(m0.doc, m0.meta);
+              return pushToDrive(m0.doc, m0.meta, remote.rev).then(function (rev) {
+                var c0 = CORE().counts(m0.doc);
+                setStatus('ok', 'اتزامنت · ' + c0.reminders + ' تذكير (هام ' + c0.important + ' · معلّق ' + c0.pending + ')');
+                if (appLoaded && canReload()) setTimeout(function () { location.reload(); }, 400);
+                return 'merged-first';
+              });
             }
 
             /* 4) دمج ثلاثي */
@@ -691,13 +791,13 @@
             if (remoteChanged || opts.force) {
               return pushToDrive(m.doc, m.meta, remote.rev).then(function (rev) {
                 var cc = CORE().counts(m.doc);
-                setStatus('ok', cc.reminders + ' تذكير (هام ' + cc.important + ' · معلّق ' + cc.pending + ') · ' + cc.week + ' بند جدول · نسخة ' + rev);
+                setStatus('ok', cc.reminders + ' تذكير (هام ' + cc.important + ' · معلّق ' + cc.pending + ') · ' + cc.week + ' بند جدول · آخر مزامنة ' + syncTimeText());
                 return 'pushed';
               });
             }
             writeJSON(BASE_KEY, { rev: remote.rev, data: m.doc, meta: m.meta });
             var c = CORE().counts(m.doc);
-            setStatus('ok', (isSuspect(m.doc) ? '⚠️ نسخة ناقصة · ' : '') + c.reminders + ' تذكير (هام ' + c.important + ' · معلّق ' + c.pending + ' · خلص ' + c.done + ') · ' + c.week + ' بند جدول · نسخة ' + remote.rev);
+            setStatus('ok', (isSuspect(m.doc) ? '⚠️ نسخة ناقصة · ' : '') + c.reminders + ' تذكير (هام ' + c.important + ' · معلّق ' + c.pending + ' · خلص ' + c.done + ') · ' + c.week + ' بند جدول · آخر مزامنة ' + syncTimeText());
             return 'noop';
           });
         });
@@ -804,125 +904,68 @@
   }
 
   function loadApp() {
-    var s = document.createElement('script');
-    s.src = './app.js';
-    s.defer = true;
-    s.onload = function () {
-      appLoaded = true;
-      log('app loaded; local reminders=', (readLocal().reminders||[]).length);
-      ui();
-      if (hasToken()) {
-        if (window.__lttNeedPush) { window.__lttNeedPush = false; syncNow({ force: true }).catch(function () {}); }
-        else { syncNow({}).catch(function () {}); }
-      } else {
-        setStatus('signin', 'اضغط «اربط الدرايف» مرة واحدة');
-      }
-    };
-    document.body.appendChild(s);
-  }
-
-  /* نقل أول مرة: نقرا بيانات البرنامج الحالي (قراءة بس) ونحطها في مفاتيح النسخة التجريبية */
-  /* بندور على بيانات البرنامج في أي مفتاح، مش مفتاح واحد بس */
-  function discoverLive() {
-    var best = null, bestScore = -1, found = [];
-    try {
-    function consider(store, key) {
-      var raw;
-      try { raw = store.getItem(key); } catch (e) { return; }
-      if (!raw || raw.length < 20) return;
-      var v;
-      try { v = JSON.parse(raw); } catch (e) { return; }
-      if (!v || typeof v !== 'object') return;
-      var doc = (v.data && (v.data.reminders || v.data.week)) ? v.data : v;
-      if (!Array.isArray(doc.reminders) && !Array.isArray(doc.week)) return;
-      var r = Array.isArray(doc.reminders) ? doc.reminders.length : 0;
-      var w = Array.isArray(doc.week) ? doc.week.length : 0;
-      if (!r && !w) return;
-      found.push(key + '(' + r + '/' + w + ')');
-      var score = r * 1000 + w;
-      if (score > bestScore) { bestScore = score; best = { key: key, doc: doc, reminders: r, week: w }; }
+    /* البرنامج نفسه محمّل في الصفحة، فمفيش داعي نحمّله تاني */
+    appLoaded = true;
+    log('app ready; local reminders=', (readLocal().reminders || []).length);
+    ui();
+    if (hasToken()) {
+      syncNow({}).catch(function () { /* الحالة اتعرضت */ });
+    } else {
+      setStatus('signin', 'اضغط «اربط الدرايف» مرة واحدة');
     }
-    try {
-      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); consider(localStorage, k); }
-    } catch (e) {}
-    try {
-      for (var j = 0; j < sessionStorage.length; j++) { var k2 = sessionStorage.key(j); consider(sessionStorage, k2); }
-    } catch (e) {}
-    } catch (e) { log('discover error', String(e && e.message || e)); }
-    return { best: best, found: found };
   }
 
-  function seedFromLive() {
-    try {
-      /* علامة النقل القديمة بتتسجل بس، ومش بتمنع القراءة في أي فتحة جديدة */
-      var found = discoverLive();
-      log('discover:', JSON.stringify(found.found));
-      var d = found.best ? found.best.doc : null;
-      if (!d || !Array.isArray(d.reminders) || !d.reminders.length) return;
-      if (!CORE()) return;                       /* لو طبقة الدمج لسه ما اتحملتش */
-      var cur = readLocal();
-      if (cur && (cur.reminders || []).length) {
-        writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: cur, meta: readMeta() });
-      }
-      writeJSON(KEY, d);
-      var m = localStorage.getItem(LIVE_META);
-      if (m) { try { writeJSON(META_KEY, JSON.parse(m)); } catch (e) {} }
-      writeJSON('lttDrive.migratedFromLive', {
-        at: new Date().toISOString(),
-        reminders: (d.reminders || []).length,
-        week: (d.week || []).length,
-        sections: { important: (d.reminders || []).filter(function (x) { return x.section === 'important'; }).length,
-                    pending: (d.reminders || []).filter(function (x) { return x.section === 'pending'; }).length }
-      });
-      log('migrated from live:', (d.reminders || []).length);
-    } catch (e) { /* لو القراءة فشلت، البرنامج بيفتح ببياناته العادية */ }
-  }
 
-  /* لو البرنامج الأساسي عنده بنود أكتر من النسخة التجريبية، بياناته هي الأصل */
-  function reconcileFromLive() {
+  /* ---- تنضيف مرة واحدة لجدول الأسبوع ----
+     بنقارن بصمة (العنوان + التاريخ + الوقت) بقايمة جورج الأصلية.
+     البصمات بس هي اللي في الصفحة، مش نص قايمته. */
+  var WEEK_KEEP = {'00c9826514c55bef': 1, '04b1ed17291e3db1': 1, '04f3ab4c2cc50986': 1, '05d85b7b951ce109': 1, '05e155d79525db65': 1, '09d25199912157eb': 1, '14e27379af21f39b': 1, '1823dffc93ae5f1a': 1, '1bac5a50e8e880a2': 1, '1bb554ace8cbfe8e': 1, '1bbfe208e8d4f8ea': 1, '1fb9d826e4c5e814': 1, '1fc46582e4d07570': 1, '28079e8a98d3fa94': 1, '2a8df35006f1bd5a': 1, '30eef2a16b7e158b': 1, '4418f8ff76a58e05': 1, '6246d6ecab04e362': 1, '62db17fe220db5dc': 1, '644d95d7ad02a7f1': 1, '64582333acf81a95': 1, '68491ef5a9071ed3': 1, '7ac315645cf6ce56': 1, '88c37ee2fc38d6b0': 1, '91826064487f92da': 1, '9771184cda1fefe2': 1, '977ba5a8da156286': 1, '9b6ca16ad5fd5754': 1, '9b772ec6d61b6c68': 1, '9b802922d610df0c': 1, 'aef1f62f487fbba1': 1, 'b00ce9c5457c1e87': 1, 'b12d18877e422f69': 1, 'bad3bb9fca56f9c9': 1, 'bdfd654099559796': 1, 'c8e229f13e006eab': 1, 'cf4927c24ca70718': 1, 'd1b0af183ff5817a': 1, 'd5ac38363be670a4': 1, 'd7b48a213df7bceb': 1, 'd7fa07af5776d341': 1, 'dbf3fdcd537b4a23': 1, 'dc1212e1535d350f': 1, 'fb0702c4d975e3ae': 1, 'ff0c46fd235c31eb': 1};
+  var CLEAN_KEY = 'lttDrive.cleanupWeek.v1';
+  function normKey(v) {
+    var s = String(v == null ? '' : v);
+    s = s.replace(/[\u0660-\u0669]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x06F0 + 48); });
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  function wkKey(it) { return normKey(it && it.title) + '|' + normKey(it && it.date) + '|' + normKey(it && it.time); }
+  function fnv(bytes, seed) {
+    var h = seed >>> 0;
+    for (var i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  function keepHash(it) {
     try {
-      var found = discoverLive();
-      var d = found.best ? found.best.doc : null;
-      if (!d || !Array.isArray(d.reminders) || !d.reminders.length) return false;
-      if (!CORE()) return false;
-      var cur = readLocal();
-      var curScore = (cur.reminders || []).length * 1000 + (cur.week || []).length;
-      var liveScore = (d.reminders || []).length * 1000 + (d.week || []).length;
-      if (liveScore <= curScore) return false;
-      writeJSON(DISPLACED_KEY, { at: new Date().toISOString(), data: cur, meta: readMeta() });
-      writeJSON(KEY, d);
-      var m = localStorage.getItem(LIVE_META);
-      if (m) { try { writeJSON(META_KEY, JSON.parse(m)); } catch (e) {} }
-      log('reconciled from live:', (d.reminders || []).length, 'was', (cur.reminders || []).length);
+      var b = new TextEncoder().encode(wkKey(it));
+      return fnv(b, 0x811c9dc5) + fnv(b, 0x01000193);
+    } catch (e) { return ''; }
+  }
+  function weekCleanupOnce() {
+    try {
+      if (localStorage.getItem(CLEAN_KEY)) return false;
+      var doc = readLocal();
+      var before = (doc.week || []).length;
+      if (!before) return false;
+      var kept = (doc.week || []).filter(function (it) { return !!WEEK_KEEP[keepHash(it)]; });
+      /* حماية: لو المطابقة طلعت أقل من ٤٠ بند، يبقى فيه مشكلة في القراءة — ما نمسحش حاجة */
+      if (kept.length < 40 || kept.length >= before) { log('cleanup skipped', kept.length, before); return false; }
+      doc.week = kept;
+      writeLocal(doc, readMeta());
+      writeJSON(CLEAN_KEY, { at: new Date().toISOString(), before: before, after: kept.length, pushed: false });
+      log('cleanup week', before, '->', kept.length);
       return true;
     } catch (e) { return false; }
   }
 
   function start() {
     installMock();
-    var adopted = false;
-    try { var before = (readLocal().reminders || []).length; seedFromLive(); if ((readLocal().reminders || []).length > before) adopted = true; } catch (e) {}
-    try { if (reconcileFromLive()) adopted = true; } catch (e) {}
-    if (adopted) window.__lttNeedPush = true;
-    try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {}); } catch (e) {}
     hookStorage();
-    var started = false;
-    function go() { if (started) return; started = true; loadApp(); }
-    if (hasToken() && readBase()) {
-      var t = setTimeout(go, 3500);
-      syncNow({}).then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
-    } else {
-      go();
-    }
+    try { weekCleanupOnce(); } catch (e) {}
+    loadApp();
   }
-
-  /* النقل من بيانات البرنامج الحالي لازم يحصل قبل أي حاجة تانية (قبل بذور الصفحة نفسها) */
-  try { seedFromLive(); } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  /* خطاف للتجربة فقط: ينزّل نسخة الدرايف كما هي (نفس اللي بيحصل من نافذة الاختيار) */
   function forcePull() {
     return ensureFolder()
       .then(function (fid) { return findFile(fid, FILE_NAME); })
@@ -940,6 +983,7 @@
 })();
 
 </script>
+<script src="./app.js" defer></script>
 <script>
 /* look tic tac - Back button, version 3 (2026-12-14)
 
@@ -986,7 +1030,7 @@
   /* One-time seed (v15): «دعم الرحلة» every Thursday, in the reminders list and in
      the week table. No time, no alert, not marked for Google Calendar. The app has
      no date field on a reminder, so the day goes in its note line (the same way his
-     own reminders carry «الجمعة ١ يناير») and in looktictac.meta for the day field.
+     own reminders carry «الجمعة ١ يناير») and in looktictac.sync.meta for the day field.
      Same rule as above: add only what is missing, never touch an existing item. */
   (function seedTripSupport() {
     try {
@@ -1560,7 +1604,7 @@
     const b1 = document.createElement('button');
     b1.type = 'button';
     b1.className = 'ltt-home-btn ltt-home-btn-a';
-    b1.textContent = 'تذكراتي';
+    b1.textContent = 'تذكيراتي';
     const b2 = document.createElement('button');
     b2.type = 'button';
     b2.className = 'ltt-home-btn ltt-home-btn-b';
@@ -2508,7 +2552,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  const BUILD = 'v17';
+  const BUILD = 'v26-testpin';
   try {
     const badge = document.createElement('div');
     badge.className = 'ltt-ver';
